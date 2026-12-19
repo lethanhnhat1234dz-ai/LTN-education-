@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LTN EDUCATION — Web Học Từ Vựng Tiếng Anh (Tone Đỏ + AI Tutor)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              200: '#FECACA',
+              300: '#FCA5A5',
+              400: '#F87171',
+              500: '#EF4444',
+              600: '#DC2626',
+              700: '#B91C1C',
+              800: '#991B1B',
+              900: '#7F1D1D'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FEF2F2;
+      color: #1F2937;
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .flashcard-inner {
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FEF2F2; }
+    ::-webkit-scrollbar-thumb { background: #FCA5A5; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <button onclick="switchTab('dashboard')" class="flex items-center gap-2 text-left focus:outline-none shrink-0 whitespace-nowrap">
+          <div class="w-9 h-9 rounded-xl bg-white p-0.5 border border-white/40 flex items-center justify-center shadow-md overflow-hidden shrink-0">
+            <img src="image_ae1e4d.jpg" alt="LTN EDUCATION Logo" class="w-full h-full object-contain rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/80x80/B91C1C/FFFFFF?text=LTN';" />
+          </div>
+          <div class="whitespace-nowrap">
+            <div class="font-extrabold text-sm lg:text-base leading-tight tracking-tight">LTN EDUCATION</div>
+            <div class="text-[10px] text-red-100 font-medium hidden sm:block">Học từ vựng &amp; AI Tutor</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-0.5 lg:gap-1 whitespace-nowrap" id="desktop-nav">
+          <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 bg-white/20 text-white whitespace-nowrap">
+            <i class="fa-solid fa-house"></i> Tổng quan
+          </button>
+          <button data-tab="chapters" onclick="switchTab('chapters')" class="nav-btn px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-red-100 hover:bg-white/10 whitespace-nowrap">
+            <i class="fa-solid fa-book-open"></i> Các chương
+          </button>
+          <button data-tab="flashcard" onclick="switchTab('flashcard')" class="nav-btn px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-red-100 hover:bg-white/10 whitespace-nowrap">
+            <i class="fa-solid fa-layer-group"></i> Flashcard
+          </button>
+          <button data-tab="quiz" onclick="switchTab('quiz')" class="nav-btn px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-red-100 hover:bg-white/10 whitespace-nowrap">
+            <i class="fa-solid fa-pen-to-square"></i> Điền từ
+          </button>
+          <button data-tab="addword" onclick="switchTab('addword')" class="nav-btn px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-amber-200 hover:bg-white/10 whitespace-nowrap">
+            <i class="fa-solid fa-plus-circle"></i> Thêm từ mới
+          </button>
+          <button data-tab="methods" onclick="switchTab('methods')" class="nav-btn px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-red-100 hover:bg-white/10 whitespace-nowrap">
+            <i class="fa-solid fa-graduation-cap"></i> Cách học
+          </button>
+          <button data-tab="ai" onclick="switchTab('ai')" class="nav-btn px-2.5 lg:px-3 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5 text-red-100 hover:bg-white/10 whitespace-nowrap">
+            <i class="fa-solid fa-robot"></i> Trợ lý AI
+          </button>
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 focus:outline-none" aria-label="Menu">
+          <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-900 border-t border-white/15 px-4 py-3 space-y-1">
+      <button onclick="switchTab('dashboard'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-2.5">
+        <i class="fa-solid fa-house w-5"></i> Tổng quan
+      </button>
+      <button onclick="switchTab('chapters'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-2.5">
+        <i class="fa-solid fa-book-open w-5"></i> Các chương từ vựng
+      </button>
+      <button onclick="switchTab('flashcard'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-2.5">
+        <i class="fa-solid fa-layer-group w-5"></i> Học Flashcard 3D
+      </button>
+      <button onclick="switchTab('quiz'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-2.5">
+        <i class="fa-solid fa-pen-to-square w-5"></i> Bài thực hành điền từ
+      </button>
+      <button onclick="switchTab('addword'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-amber-200 hover:bg-white/10 flex items-center gap-2.5">
+        <i class="fa-solid fa-plus-circle w-5"></i> Thêm từ mới
+      </button>
+      <button onclick="switchTab('methods'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-2.5">
+        <i class="fa-solid fa-graduation-cap w-5"></i> Phương pháp học hiệu quả
+      </button>
+      <button onclick="switchTab('ai'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-2.5">
+        <i class="fa-solid fa-robot w-5"></i> Trợ lý AI Tutor
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: TỔNG QUAN (DASHBOARD) ==================== -->
+    <section id="tab-dashboard" class="tab-section space-y-6">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <!-- Character (Chồn) Mascot -->
+        <div class="hidden sm:flex flex-col items-center justify-center absolute right-6 top-1/2 -translate-y-1/2 w-40 h-40 lg:w-48 lg:h-48 rounded-3xl bg-white p-2 shadow-2xl border-4 border-white/30 overflow-hidden">
+          <img src="character_chon.png" alt="Nhân vật Chồn - LTN EDUCATION" class="w-full h-full object-contain rounded-2xl" onerror="this.onerror=null;this.src='https://placehold.co/220x220/FEF2F2/B91C1C?text=Chon+Mascot';" />
+        </div>
+        <div class="relative z-10 max-w-2xl space-y-3 sm:pr-48">
+            <i class="fa-solid fa-bolt text-amber-300"></i> Active Recall &amp; Spaced Repetition (SM-2)
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+            Chào mừng đến với LTN EDUCATION
+          </h1>
+          <p class="text-red-100 text-sm sm:text-base leading-relaxed">
+            Học từ vựng tiếng Anh hiệu quả bằng <strong>Flashcard 3D có bối cảnh minh họa</strong>, luyện tập <strong>điền từ chấm điểm chi tiết</strong>, tự <strong>thêm từ mới</strong> và hỏi đáp trực tiếp cùng <strong>Trợ lý AI</strong>.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('flashcard')" class="px-5 py-2.5 bg-white text-brand-800 hover:bg-red-50 rounded-xl font-bold text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-play"></i> Bắt đầu học Flashcard
+            </button>
+            <button onclick="switchTab('quiz')" class="px-5 py-2.5 bg-brand-900/60 hover:bg-brand-900 text-white border border-white/25 rounded-xl font-bold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square"></i> Làm bài điền từ
+            </button>
+            <button onclick="switchTab('addword')" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-brand-900 rounded-xl font-bold text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle"></i> Thêm từ mới
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-red-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-gray-500 uppercase">Từ đã thuộc</span>
+            <span class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center"><i class="fa-solid fa-check-double"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-brand-900" id="stat-mastered">0 / 0</div>
+          <div class="mt-2 h-2 bg-red-100 rounded-full overflow-hidden">
+            <div id="stat-mastered-bar" class="h-full bg-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-red-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-gray-500 uppercase">Tổng số chương</span>
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-brand-900" id="stat-chapters">5</div>
+          <p class="text-xs text-gray-500 mt-1">Gồm cả chương Từ của tôi</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-red-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-gray-500 uppercase">Điểm bài điền từ</span>
+            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-bullseye"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-brand-900" id="stat-quiz-score">--%</div>
+          <p class="text-xs text-gray-500 mt-1">Kết quả lần nộp gần nhất</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-red-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-gray-500 uppercase">Chuỗi ngày học</span>
+            <span class="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center"><i class="fa-solid fa-fire"></i></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-brand-900" id="stat-streak">1 ngày</div>
+          <p class="text-xs text-gray-500 mt-1">Tự động lưu trên trình duyệt</p>
+        </div>
+      </div>
+
+      <!-- Chapter Progress Overview -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-red-100">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-extrabold text-brand-900 flex items-center gap-2">
+            <i class="fa-solid fa-chart-line text-brand-600"></i> Tiến độ theo từng chương
+          </h2>
+          <button onclick="switchTab('chapters')" class="text-xs font-bold text-brand-700 hover:underline">Xem tất cả →</button>
+        </div>
+        <div id="dashboard-chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CÁC CHƯƠNG (CHAPTERS) ==================== -->
+    <section id="tab-chapters" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Các Chương Từ Vựng</h2>
+          <p class="text-sm text-gray-600 mt-1">Chọn một chương để xem danh sách từ, nghe phát âm và chuyển sang Flashcard hoặc bài điền từ.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-red-200 shadow-sm">
+          <i class="fa-solid fa-magnifying-glass text-brand-500 text-sm"></i>
+          <input type="text" id="chapter-search" oninput="renderChapterWords()" placeholder="Tìm từ hoặc nghĩa..." class="text-sm outline-none bg-transparent w-48 sm:w-56" />
+        </div>
+      </div>
+
+      <!-- Chapter Selector Cards -->
+      <div id="chapters-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Active Chapter Word List -->
+      <div class="bg-white rounded-2xl shadow-sm border border-red-100 overflow-hidden">
+        <div class="p-5 border-b border-red-100 bg-brand-50/60 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="chapter-active-title" class="font-extrabold text-lg text-brand-900">Chương 1</h3>
+              <span id="chapter-word-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-600 text-white">0 từ</span>
+            </div>
+            <p id="chapter-active-desc" class="text-xs text-gray-600 mt-1"></p>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <button onclick="switchTab('addword')" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-brand-900 rounded-lg text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Thêm từ mới
+            </button>
+            <button onclick="switchTab('flashcard')" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-layer-group"></i> Học Flashcard chương này
+            </button>
+            <button onclick="switchTab('quiz')" class="px-3.5 py-2 bg-white hover:bg-red-50 text-brand-700 border border-brand-300 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-pen-to-square"></i> Làm bài điền từ
+            </button>
+          </div>
+        </div>
+        <div id="chapter-words-list" class="divide-y divide-red-50">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARD 3D ==================== -->
+    <section id="tab-flashcard" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Học Flashcard 3D</h2>
+          <p class="text-sm text-gray-600 mt-1">Chạm vào thẻ để lật mặt sau xem nghĩa, ví dụ và đánh giá mức độ nhớ (SM-2).</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="switchTab('addword')" class="px-3 py-2 bg-amber-400 hover:bg-amber-300 text-brand-900 rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i> Thêm từ mới
+          </button>
+          <label for="fc-chapter-select" class="text-xs font-bold text-gray-600 uppercase">Chương:</label>
+          <select id="fc-chapter-select" onchange="selectChapter(Number(this.value))" class="bg-white border border-red-200 text-brand-900 font-semibold text-sm rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500">
+            <!-- Rendered by JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="max-w-xl mx-auto">
+        <div class="flex items-center justify-between text-xs font-bold text-brand-800 mb-1.5">
+          <span id="fc-counter">Thẻ 1 / 1</span>
+          <span id="fc-status-badge" class="px-2.5 py-0.5 rounded-full bg-red-100 text-brand-700">Chưa học</span>
+        </div>
+        <div class="h-2 bg-red-100 rounded-full overflow-hidden">
+          <div id="fc-progress-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 3D Flashcard Container -->
+      <div class="max-w-xl mx-auto perspective-1000">
+        <div id="flashcard-inner" onclick="flipFlashcard()" class="flashcard-inner preserve-3d relative w-full min-h-[380px] cursor-pointer">
+          <!-- Front Face -->
+          <div class="backface-hidden absolute inset-0 bg-white rounded-3xl shadow-xl border-2 border-brand-200 p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="fc-pos" class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-brand-100 text-brand-800">noun</span>
+              <button type="button" onclick="event.stopPropagation(); speakCurrentCard()" class="px-3 py-1.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-volume-high"></i> Nghe
+              </button>
+            </div>
+
+            <div class="flex flex-col items-center text-center my-4">
+              <div id="fc-illustration" class="w-28 h-28 mb-4 flex items-center justify-center rounded-2xl bg-brand-50 border border-red-100">
+                <!-- SVG illustration -->
+              </div>
+              <h3 id="fc-word" class="text-3xl sm:text-5xl font-extrabold text-brand-900 tracking-tight">word</h3>
+              <p id="fc-ipa" class="text-base font-mono text-gray-500 mt-2">/wɜːd/</p>
+              <p id="fc-context-hint" class="text-xs text-brand-700 font-medium mt-3 bg-brand-50 px-3 py-1 rounded-full"></p>
+            </div>
+
+            <div class="text-center text-xs font-semibold text-gray-400">
+              <i class="fa-solid fa-hand-pointer mr-1"></i> Nhấn vào thẻ để xem nghĩa &amp; ví dụ
+            </div>
+          </div>
+
+          <!-- Back Face -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-brand-800 to-brand-900 text-white rounded-3xl shadow-xl border-2 border-brand-700 p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-white/15 text-red-100">Nghĩa &amp; Bối cảnh</span>
+              <button type="button" onclick="event.stopPropagation(); speakCurrentCard()" class="px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-volume-high"></i> Nghe
+              </button>
+            </div>
+
+            <div class="space-y-4 my-4">
+              <div>
+                <div class="text-xs text-red-200 uppercase font-bold">Nghĩa tiếng Việt</div>
+                <div id="fc-meaning" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">Nghĩa</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-4 border border-white/15">
+                <div class="text-xs text-red-200 uppercase font-bold mb-1">Ví dụ ngữ cảnh</div>
+                <p id="fc-example-en" class="text-sm sm:text-base font-medium italic text-white"></p>
+                <p id="fc-example-vi" class="text-xs sm:text-sm text-red-100 mt-1.5"></p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="bg-white/10 rounded-xl p-2.5">
+                  <span class="text-red-200 font-bold block">Đồng nghĩa</span>
+                  <span id="fc-synonyms" class="text-white font-semibold">—</span>
+                </div>
+                <div class="bg-white/10 rounded-xl p-2.5">
+                  <span class="text-red-200 font-bold block">Trái nghĩa</span>
+                  <span id="fc-antonyms" class="text-white font-semibold">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-red-200">
+              <i class="fa-solid fa-rotate mr-1"></i> Nhấn lại để quay về mặt trước
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation & SM-2 Rating Controls -->
+      <div class="max-w-xl mx-auto space-y-3">
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <button onclick="rateCard('hard')" class="py-2.5 px-3 rounded-xl bg-red-100 hover:bg-red-200 text-brand-900 font-bold text-xs sm:text-sm transition border border-red-200">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Chưa nhớ
+          </button>
+          <button onclick="rateCard('medium')" class="py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition border border-amber-200">
+            <i class="fa-solid fa-brain mr-1"></i> Hơi nhớ
+          </button>
+          <button onclick="rateCard('easy')" class="py-2.5 px-3 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm transition border border-emerald-200">
+            <i class="fa-solid fa-check mr-1"></i> Đã thuộc
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="prevCard()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-red-50 text-brand-800 border border-red-200 font-bold text-sm shadow-sm transition">
+            ← Thẻ trước
+          </button>
+          <button onclick="flipFlashcard()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition">
+            <i class="fa-solid fa-rotate mr-1"></i> Lật thẻ
+          </button>
+          <button onclick="nextCard()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-red-50 text-brand-800 border border-red-200 font-bold text-sm shadow-sm transition">
+            Thẻ sau →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: BÀI THỰC HÀNH ĐIỀN TỪ (QUIZ) ==================== -->
+    <section id="tab-quiz" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Thực Hành Điền Từ</h2>
+          <p class="text-sm text-gray-600 mt-1">Điền từ tiếng Anh thích hợp vào chỗ trống, sau đó bấm <strong>Nộp bài &amp; Chấm điểm</strong> để xem sửa bài chi tiết.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="quiz-chapter-select" class="text-xs font-bold text-gray-600 uppercase">Chương:</label>
+          <select id="quiz-chapter-select" onchange="selectChapter(Number(this.value))" class="bg-white border border-red-200 text-brand-900 font-semibold text-sm rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500">
+            <!-- Rendered by JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Result Banner (shown after submit) -->
+      <div id="quiz-result-banner" class="hidden rounded-2xl p-6 shadow-md border-2"></div>
+
+      <!-- Questions Container -->
+      <div id="quiz-questions-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Quiz Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="btn-submit-quiz" onclick="submitQuiz()" class="px-8 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-base shadow-lg hover:shadow-xl transition flex items-center gap-2.5">
+          <i class="fa-solid fa-paper-plane"></i> Nộp bài &amp; Chấm điểm
+        </button>
+        <button id="btn-retry-quiz" onclick="resetQuiz()" class="hidden px-6 py-3.5 rounded-2xl bg-white hover:bg-red-50 text-brand-700 border-2 border-brand-600 font-bold text-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-rotate-right"></i> Làm lại bài
+        </button>
+        <button id="btn-next-chapter-quiz" onclick="goToNextChapterQuiz()" class="hidden px-6 py-3.5 rounded-2xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm transition flex items-center gap-2">
+          Chuyển chương khác <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: THÊM TỪ MỚI (ADD CUSTOM VOCABULARY) ==================== -->
+    <section id="tab-addword" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Cá nhân hóa kho từ vựng
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Thêm Từ Vựng Mới</h2>
+          <p class="text-sm text-gray-600 mt-1">Từ bạn thêm sẽ tự động xuất hiện trong <strong>Chương đã chọn</strong>, <strong>Flashcard 3D</strong>, <strong>Bài điền từ</strong> và <strong>Tổng quan</strong>.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="exportCustomWords()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-red-50 text-brand-800 border border-brand-200 text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-download"></i> Xuất JSON
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-red-50 text-brand-800 border border-brand-200 text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+            <i class="fa-solid fa-upload"></i> Nhập JSON
+            <input type="file" id="import-json-input" accept=".json,application/json" onchange="importCustomWords(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Add / Edit Form Card -->
+      <div class="bg-white rounded-2xl p-6 shadow-md border-2 border-brand-200">
+        <div class="flex items-center justify-between border-b border-red-100 pb-4 mb-5">
+          <h3 id="addword-form-title" class="text-lg font-extrabold text-brand-900 flex items-center gap-2">
+            <i class="fa-solid fa-plus-circle text-brand-600"></i> Tạo từ vựng mới
+          </h3>
+          <button type="button" id="btn-cancel-edit" onclick="cancelEditWord()" class="hidden text-xs font-bold text-gray-500 hover:text-brand-700 underline">
+            Hủy chỉnh sửa
+          </button>
+        </div>
+
+        <form id="addword-form" onsubmit="handleSaveCustomWord(event)" class="space-y-4">
+          <input type="hidden" id="cw-edit-id" value="" />
+
+          <!-- Row 1: Word + AI Auto-fill -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">
+                Từ tiếng Anh <span class="text-brand-600">*</span>
+              </label>
+              <input type="text" id="cw-word" required placeholder="Ví dụ: brainstorm, strategy, analyze..." class="w-full rounded-xl border-2 border-red-200 bg-brand-50/40 px-4 py-2.5 text-sm font-bold text-brand-900 outline-none focus:border-brand-600 focus:bg-white transition" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Loại từ</label>
+              <select id="cw-pos" class="w-full rounded-xl border-2 border-red-200 bg-white px-3 py-2.5 text-sm font-semibold text-gray-800 outline-none focus:border-brand-600">
+                <option value="noun">noun (n) — Danh từ</option>
+                <option value="verb">verb (v) — Động từ</option>
+                <option value="adj">adj — Tính từ</option>
+                <option value="adv">adv — Trạng từ</option>
+                <option value="phrase">phrase — Cụm từ</option>
+              </select>
+            </div>
+            <div class="md:col-span-4">
+              <button type="button" id="btn-ai-autofill" onclick="aiAutoFillWord()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-brand-900 font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Nhờ AI điền giúp
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2: Meaning + IPA + Chapter -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">
+                Nghĩa tiếng Việt <span class="text-brand-600">*</span>
+              </label>
+              <input type="text" id="cw-meaning" required placeholder="Ví dụ: động não, tìm ý tưởng" class="w-full rounded-xl border-2 border-red-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-600 transition" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Phiên âm IPA (tùy chọn)</label>
+              <input type="text" id="cw-ipa" placeholder="/ˈbreɪn.stɔːm/" class="w-full rounded-xl border-2 border-red-200 bg-white px-4 py-2.5 text-sm font-mono outline-none focus:border-brand-600 transition" />
+            </div>
+            <div class="md:col-span-4">
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Chương / Chủ đề</label>
+              <select id="cw-chapter" class="w-full rounded-xl border-2 border-red-200 bg-white px-3 py-2.5 text-sm font-semibold text-brand-900 outline-none focus:border-brand-600">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 3: Example sentence EN & VI -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">
+                Câu ví dụ tiếng Anh <span class="text-gray-400 font-normal normal-case">(dùng tạo Flashcard &amp; Quiz điền từ)</span>
+              </label>
+              <input type="text" id="cw-example-en" placeholder="Our team will brainstorm ideas for the new campaign." class="w-full rounded-xl border-2 border-red-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-600 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Dịch câu ví dụ (tùy chọn)</label>
+              <input type="text" id="cw-example-vi" placeholder="Nhóm chúng tôi sẽ cùng động não ý tưởng cho chiến dịch mới." class="w-full rounded-xl border-2 border-red-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-600 transition" />
+            </div>
+          </div>
+
+          <!-- Row 4: Synonyms / Antonyms / Context -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Từ đồng nghĩa (tùy chọn)</label>
+              <input type="text" id="cw-synonyms" placeholder="ideate, discuss" class="w-full rounded-xl border-2 border-red-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-600 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Từ trái nghĩa (tùy chọn)</label>
+              <input type="text" id="cw-antonyms" placeholder="ignore" class="w-full rounded-xl border-2 border-red-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-600 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Bối cảnh / Ghi chú (tùy chọn)</label>
+              <input type="text" id="cw-context" placeholder="Họp nhóm, sáng tạo nội dung" class="w-full rounded-xl border-2 border-red-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-600 transition" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <button type="reset" onclick="cancelEditWord()" class="px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm transition">
+              Xóa trắng
+            </button>
+            <button type="submit" id="btn-save-word" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i> Lưu từ vựng mới
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Custom Words Management List -->
+      <div class="bg-white rounded-2xl shadow-sm border border-red-100 overflow-hidden">
+        <div class="p-5 border-b border-red-100 bg-brand-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-lg text-brand-900">Danh sách từ bạn đã thêm (<span id="custom-words-count">0</span>)</h3>
+            <p class="text-xs text-gray-600 mt-0.5">Tự động lưu trên trình duyệt của bạn (localStorage).</p>
+          </div>
+          <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-red-200 shadow-sm">
+            <i class="fa-solid fa-magnifying-glass text-brand-500 text-sm"></i>
+            <input type="text" id="custom-word-search" oninput="renderCustomWordsList()" placeholder="Lọc từ đã thêm..." class="text-sm outline-none bg-transparent w-44 sm:w-52" />
+          </div>
+        </div>
+        <div id="custom-words-list" class="divide-y divide-red-50">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PHƯƠNG PHÁP HỌC HIỆU QUẢ ==================== -->
+    <section id="tab-methods" class="tab-section hidden space-y-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Phương Pháp Học Từ Vựng Hiệu Quả</h2>
+        <p class="text-sm text-gray-600 mt-1">Tổng hợp 3 phương pháp khoa học được áp dụng trực tiếp ngay trong LTN EDUCATION.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-red-100 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-brand-900">1. Spaced Repetition (Lặp lại ngắt quãng)</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Dựa trên đường cong lãng quên Ebbinghaus: ôn lại từ ngay trước khi bạn chuẩn bị quên (sau 1 ngày, 3 ngày, 7 ngày...). Trong Flashcard, hãy bấm <strong>Chưa nhớ / Hơi nhớ / Đã thuộc</strong> để hệ thống đánh dấu đúng mức độ.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-red-100 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-brand-900">2. Active Recall (Chủ động gợi nhớ)</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Thay vì đọc lướt thụ động, hãy tự kiểm tra trước khi lật mặt sau Flashcard và làm <strong>bài thực hành điền từ</strong>. Việc tự gõ lại từ giúp não bộ hình thành liên kết sâu hơn gấp nhiều lần.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-red-100 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-image"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-brand-900">3. Contextual Learning (Học theo bối cảnh)</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Mỗi từ vựng luôn đi kèm <strong>câu ví dụ thực tế</strong>, từ đồng nghĩa/trái nghĩa và hình minh họa để bạn biết chính xác cách dùng trong bài viết, giao tiếp và môn chuyên ngành.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-brand-800 to-brand-700 rounded-2xl p-6 text-white shadow-md">
+        <h3 class="font-extrabold text-lg mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-calendar-check text-amber-300"></i> Quy trình 15 phút mỗi ngày gợi ý
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-red-50 mt-3">
+          <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+            <strong class="text-amber-300 block mb-1">Phút 1–5:</strong> Học 5–7 thẻ <strong>Flashcard 3D</strong> và nghe phát âm to rõ.
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+            <strong class="text-amber-300 block mb-1">Phút 6–10:</strong> Làm bài <strong>Điền từ</strong> rồi bấm <em>Nộp bài</em> để tự sửa lỗi sai.
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+            <strong class="text-amber-300 block mb-1">Phút 11–15:</strong> Thêm 2–3 từ mới của riêng bạn hoặc nhờ <strong>Trợ lý AI</strong> đặt câu ví dụ.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: TRỢ LÝ AI (GEMINI AI TUTOR) ==================== -->
+    <section id="tab-ai" class="tab-section hidden space-y-4">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Trợ Lý Học Từ Vựng AI</h2>
+        <p class="text-sm text-gray-600 mt-1">Hỏi trực tiếp về nghĩa, cách dùng, phân biệt từ đồng nghĩa hoặc nhờ AI tạo đoạn hội thoại ngắn.</p>
+      </div>
+
+      <!-- Quick Prompt Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="sendQuickPrompt('Phân biệt giúp tôi strategy và tactic trong Marketing bằng ví dụ dễ nhớ.')" class="px-3 py-1.5 rounded-full bg-white border border-red-200 hover:bg-brand-600 hover:text-white text-xs font-semibold text-brand-800 transition">
+          Phân biệt strategy vs. tactic
+        </button>
+        <button onclick="sendQuickPrompt('Tạo một đoạn văn ngắn 4 câu có dùng các từ: campaign, audience, conversion, insight.')" class="px-3 py-1.5 rounded-full bg-white border border-red-200 hover:bg-brand-600 hover:text-white text-xs font-semibold text-brand-800 transition">
+          Đặt đoạn văn với từ Marketing
+        </button>
+        <button onclick="sendQuickPrompt('Cho tôi 3 câu hỏi trắc nghiệm ngắn ôn tập từ vựng nghiên cứu thị trường.')" class="px-3 py-1.5 rounded-full bg-white border border-red-200 hover:bg-brand-600 hover:text-white text-xs font-semibold text-brand-800 transition">
+          Tạo câu hỏi ôn tập nhanh
+        </button>
+      </div>
+
+      <!-- Chat Box -->
+      <div class="bg-white rounded-2xl shadow-md border border-red-200 overflow-hidden flex flex-col h-[460px]">
+        <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-brand-50/30">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-robot text-sm"></i>
+            </div>
+            <div class="bg-white border border-red-100 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-gray-800 shadow-sm max-w-[85%]">
+              Xin chào! Mình là <strong>Trợ lý AI của LTN EDUCATION</strong>. Bạn đang thắc mắc từ vựng nào, cần phân biệt từ gần nghĩa hay muốn mình đặt ví dụ thực tế? Hãy nhập câu hỏi bên dưới nhé!
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="handleAiSubmit(event)" class="p-3 bg-white border-t border-red-100 flex items-center gap-2">
+          <input type="text" id="ai-input" placeholder="Nhập câu hỏi tiếng Anh hoặc tiếng Việt..." class="flex-1 rounded-xl border border-red-200 px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500" />
+          <button type="submit" id="ai-send-btn" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-paper-plane"></i> Gửi
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-red-100 py-4 text-center text-xs text-gray-500 mt-8">
+    LTN EDUCATION • Học từ vựng tiếng Anh hiệu quả với Flashcard 3D, Active Recall &amp; Trợ lý AI
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. SVG HELPERS & INITIAL DATA
+    // =========================================================================
+    function getIllustrationSvg(iconClass, bgColor = '#FEE2E2', fgColor = '#B91C1C') {
+      return `
+        <div class="w-24 h-24 rounded-2xl flex items-center justify-center shadow-inner" style="background:${bgColor};color:${fgColor}">
+          <i class="fa-solid ${iconClass} text-4xl"></i>
+        </div>`;
+    }
+
+    function getCustomWordSvg() {
+      return getIllustrationSvg('fa-star', '#FEF3C7', '#B45309');
+    }
+
+    // Helper to build compact topic vocabulary entries with full Flashcard & Quiz fields
+    function makeWord(id, word, pos, ipa, meaning, exampleEn, exampleVi, contextDesc, iconClass, synonyms = '—', antonyms = '—') {
+      return {
+        id, word, pos, ipa, meaning, exampleEn, exampleVi,
+        synonyms, antonyms, contextDesc,
+        svg: getIllustrationSvg(iconClass)
+      };
+    }
+
+    const CHAPTERS = [
+      {
+        id: 1,
+        title: "Chương 1: Marketing & PR",
+        shortTitle: "Marketing & PR",
+        desc: "50 từ vựng cốt lõi về chiến dịch, thương hiệu, đối tượng mục tiêu, truyền thông và quan hệ công chúng.",
+        icon: "fa-bullhorn",
+        words: [
+          makeWord("m1", "campaign", "noun", "/kæmˈpeɪn/", "chiến dịch", "Our agency launched a new social media campaign yesterday.", "Công ty chúng tôi đã khởi chạy một chiến dịch mạng xã hội mới vào hôm qua.", "Truyền thông, quảng cáo", "fa-bullhorn", "initiative, drive"),
+          makeWord("m2", "audience", "noun", "/ˈɔː.di.əns/", "khán giả, đối tượng mục tiêu", "Always write content that resonates with your target audience.", "Hãy luôn viết nội dung chạm đúng đối tượng mục tiêu của bạn.", "Phân tích khách hàng, PR", "fa-users", "viewers, target group"),
+          makeWord("m3", "strategy", "noun", "/ˈstræt.ə.dʒi/", "chiến lược", "A clear content strategy helps brands grow organically.", "Một chiến lược nội dung rõ ràng giúp thương hiệu tăng trưởng tự nhiên.", "Hoạch định dài hạn", "fa-chess", "plan, roadmap", "improvisation"),
+          makeWord("m4", "reputation", "noun", "/ˌrep.jʊˈteɪ.ʃən/", "danh tiếng, uy tín", "Good PR builds and protects a company's reputation.", "PR tốt giúp xây dựng và bảo vệ uy tín của doanh nghiệp.", "Quan hệ công chúng", "fa-shield-halved", "image, standing", "disrepute"),
+          makeWord("m5", "branding", "noun", "/ˈbræn.dɪŋ/", "xây dựng thương hiệu", "Consistent branding makes a product instantly recognizable.", "Xây dựng thương hiệu nhất quán giúp sản phẩm dễ nhận diện ngay.", "Thương hiệu", "fa-certificate"),
+          makeWord("m6", "positioning", "noun", "/pəˈzɪʃ.ən.ɪŋ/", "định vị thương hiệu", "Clear positioning separates your brand from competitors.", "Định vị rõ ràng giúp thương hiệu tách biệt khỏi đối thủ.", "Chiến lược thương hiệu", "fa-crosshairs"),
+          makeWord("m7", "awareness", "noun", "/əˈweə.nəs/", "nhận thức thương hiệu", "The TV ad boosted brand awareness nationwide.", "Quảng cáo TV đã tăng nhận thức thương hiệu trên toàn quốc.", "Phễu marketing", "fa-eye"),
+          makeWord("m8", "engagement", "noun", "/ɪnˈɡeɪdʒ.mənt/", "mức độ tương tác", "Interactive polls increased social media engagement.", "Các cuộc bình chọn tương tác đã làm tăng tương tác mạng xã hội.", "Mạng xã hội", "fa-heart"),
+          makeWord("m9", "loyalty", "noun", "/ˈlɔɪ.əl.ti/", "lòng trung thành khách hàng", "Rewards programs encourage long-term customer loyalty.", "Chương trình tích điểm khuyến khích lòng trung thành dài hạn.", "CRM, giữ chân khách", "fa-award"),
+          makeWord("m10", "press release", "noun", "/pres rɪˈliːs/", "thông cáo báo chí", "The company issued a press release about its merger.", "Công ty đã phát hành thông cáo báo chí về thương vụ sáp nhập.", "PR, báo chí", "fa-newspaper"),
+          makeWord("m11", "media", "noun", "/ˈmiː.di.ə/", "truyền thông, báo chí", "We invited local media to our product launch.", "Chúng tôi đã mời báo chí địa phương đến lễ ra mắt sản phẩm.", "Quan hệ báo chí", "fa-tv"),
+          makeWord("m12", "crisis", "noun", "/ˈkraɪ.sɪs/", "khủng hoảng truyền thông", "A fast response prevents a small complaint from becoming a crisis.", "Phản hồi nhanh ngăn khiếu nại nhỏ trở thành khủng hoảng.", "Xử lý khủng hoảng", "fa-triangle-exclamation"),
+          makeWord("m13", "spokesperson", "noun", "/ˈspəʊksˌpɜː.sən/", "người phát ngôn", "The spokesperson addressed the rumors calmly.", "Người phát ngôn đã bình tĩnh giải thích các tin đồn.", "PR doanh nghiệp", "fa-microphone"),
+          makeWord("m14", "endorsement", "noun", "/ɪnˈdɔːs.mənt/", "sự bảo chứng (từ người nổi tiếng)", "Celebrity endorsement drives quick attention for fashion brands.", "Sự bảo chứng từ người nổi tiếng giúp thương hiệu thời trang thu hút nhanh.", "KOL/Influencer", "fa-star"),
+          makeWord("m15", "sponsorship", "noun", "/ˈspɒn.sə.ʃɪp/", "sự tài trợ", "Event sponsorship connects brands with young audiences.", "Tài trợ sự kiện kết nối thương hiệu với khán giả trẻ.", "Event & PR", "fa-handshake"),
+          makeWord("m16", "tagline", "noun", "/ˈtæɡ.laɪn/", "khẩu hiệu ngắn", "A memorable tagline captures the brand promise.", "Một câu tagline dễ nhớ gói gọn lời hứa của thương hiệu.", "Copywriting", "fa-quote-left"),
+          makeWord("m17", "slogan", "noun", "/ˈsləʊ.ɡən/", "câu khẩu hiệu quảng cáo", "Their new slogan became popular within days.", "Slogan mới của họ trở nên phổ biến chỉ sau vài ngày.", "Quảng cáo", "fa-comment-dots"),
+          makeWord("m18", "storytelling", "noun", "/ˈstɔː.riˌtel.ɪŋ/", "kể chuyện thương hiệu", "Emotional storytelling builds deeper customer trust.", "Kể chuyện giàu cảm xúc xây dựng niềm tin sâu hơn.", "Content Marketing", "fa-book-open"),
+          makeWord("m19", "advocacy", "noun", "/ˈæd.və.kə.si/", "sự ủng hộ, truyền miệng tích cực", "Customer advocacy is the strongest form of marketing.", "Sự ủng hộ từ khách hàng là hình thức marketing mạnh nhất.", "Word of mouth", "fa-thumbs-up"),
+          makeWord("m20", "influencer", "noun", "/ˈɪn.flu.ən.sər/", "người có sức ảnh hưởng", "Micro-influencers often achieve higher trust rates.", "Influencer nhỏ thường đạt tỷ lệ tin tưởng cao hơn.", "Influencer Marketing", "fa-user-check"),
+          makeWord("m21", "launch", "verb", "/lɔːntʃ/", "ra mắt sản phẩm/chiến dịch", "They plan to launch the summer collection in May.", "Họ dự định ra mắt bộ sưu tập mùa hè vào tháng Năm.", "Product Launch", "fa-rocket"),
+          makeWord("m22", "promotion", "noun", "/prəˈməʊ.ʃən/", "chương trình khuyến mãi, xúc tiến", "A holiday promotion boosted weekend sales by 30%.", "Khuyến mãi dịp lễ giúp doanh số cuối tuần tăng 30%.", "Xúc tiến bán hàng", "fa-percent"),
+          makeWord("m23", "advertising", "noun", "/ˈæd.və.taɪ.zɪŋ/", "hoạt động quảng cáo", "Digital advertising allows precise audience targeting.", "Quảng cáo số cho phép nhắm chọn đối tượng chính xác.", "Paid Media", "fa-rectangle-ad"),
+          makeWord("m24", "publicity", "noun", "/pʌbˈlɪs.ə.ti/", "sự chú ý của công chúng", "The charity run generated positive publicity.", "Giải chạy từ thiện tạo ra sự chú ý tích cực từ công chúng.", "PR", "fa-bullhorn"),
+          makeWord("m25", "stakeholder", "noun", "/ˈsteɪkˌhəʊl.dər/", "bên liên quan", "Internal PR keeps every stakeholder informed.", "PR nội bộ giúp mọi bên liên quan luôn được cập nhật.", "Truyền thông nội bộ", "fa-people-group"),
+          makeWord("m26", "perception", "noun", "/pəˈsep.ʃən/", "nhận định, hình dung của công chúng", "PR aims to shape positive public perception.", "PR hướng tới việc định hình nhận định tích cực từ công chúng.", "Hình ảnh thương hiệu", "fa-glasses"),
+          makeWord("m27", "credibility", "noun", "/ˌkred.əˈbɪl.ə.ti/", "độ tin cậy", "Earned media adds credibility to a new startup.", "Báo chí tự nhiên giúp tăng độ tin cậy cho startup mới.", "PR & Trust", "fa-shield-check"),
+          makeWord("m28", "pitch", "verb", "/pɪtʃ/", "đề xuất ý tưởng (với báo chí/khách)", "She will pitch the story angle to the editor tomorrow.", "Ngày mai cô ấy sẽ gửi đề xuất góc bài cho biên tập viên.", "Media Relations", "fa-paper-plane"),
+          makeWord("m29", "narrative", "noun", "/ˈnær.ə.tɪv/", "mạch truyện truyền thông", "We need a unified brand narrative across all channels.", "Chúng ta cần mạch truyện thương hiệu thống nhất trên mọi kênh.", "Chiến lược nội dung", "fa-align-left"),
+          makeWord("m30", "persona", "noun", "/pəˈsəʊ.nə/", "chân dung khách hàng", "Create a buyer persona before running paid ads.", "Hãy tạo chân dung khách hàng trước khi chạy quảng cáo.", "Marketing Plan", "fa-id-card"),
+          makeWord("m31", "segmentation", "noun", "/ˌseɡ.menˈteɪ.ʃən/", "phân khúc thị trường", "Segmentation helps tailor messages to each group.", "Phân khúc giúp tùy biến thông điệp cho từng nhóm.", "STP Model", "fa-layer-group"),
+          makeWord("m32", "differentiation", "noun", "/ˌdɪf.ə.ren.ʃiˈeɪ.ʃən/", "sự khác biệt hóa", "Eco-friendly packaging is their key differentiation.", "Bao bì thân thiện môi trường là điểm khác biệt chính của họ.", "Chiến lược cạnh tranh", "fa-gem"),
+          makeWord("m33", "touchpoint", "noun", "/ˈtʌtʃ.pɔɪnt/", "điểm chạm khách hàng", "Every touchpoint should reflect the brand voice.", "Mỗi điểm chạm nên phản ánh đúng giọng văn thương hiệu.", "Customer Journey", "fa-hand-pointer"),
+          makeWord("m34", "omnichannel", "adj", "/ˈɒm.niˌtʃæn.əl/", "đa kênh đồng bộ", "An omnichannel experience links online and offline stores.", "Trải nghiệm đa kênh đồng bộ kết nối cửa hàng online và offline.", "Bán lẻ & Marketing", "fa-network-wired"),
+          makeWord("m35", "copywriting", "noun", "/ˈkɒp.iˌraɪ.tɪŋ/", "viết nội dung quảng cáo", "Strong copywriting turns readers into buyers.", "Copywriting tốt biến người đọc thành người mua.", "Creative", "fa-pen-nib"),
+          makeWord("m36", "headline", "noun", "/ˈhed.laɪn/", "tiêu đề chính", "A clear headline grabs attention in three seconds.", "Một tiêu đề rõ ràng thu hút chú ý trong ba giây.", "PR & Content", "fa-heading"),
+          makeWord("m37", "billboard", "noun", "/ˈbɪl.bɔːd/", "biển quảng cáo ngoài trời", "The giant billboard stands beside the main highway.", "Biển quảng cáo khổng lồ đặt cạnh đường cao tốc chính.", "OOH Advertising", "fa-sign-hanging"),
+          makeWord("m38", "testimonial", "noun", "/ˌtes.tɪˈməʊ.ni.əl/", "lời chứng thực từ khách hàng", "Customer testimonials reduce hesitation at checkout.", "Lời chứng thực của khách giúp giảm do dự khi thanh toán.", "Social Proof", "fa-comments"),
+          makeWord("m39", "ambassador", "noun", "/æmˈbæs.ə.dər/", "đại sứ thương hiệu", "A student ambassador promoted the app on campus.", "Đại sứ sinh viên đã quảng bá ứng dụng tại trường.", "Brand PR", "fa-user-tie"),
+          makeWord("m40", "earned media", "noun", "/ɜːnd ˈmiː.di.ə/", "truyền thông tự nhiên (báo chí đưa tin)", "Earned media often outperforms paid ads in trust.", "Truyền thông tự nhiên thường vượt quảng cáo trả phí về độ tin cậy.", "PESO Model", "fa-newspaper"),
+          makeWord("m41", "owned media", "noun", "/əʊnd ˈmiː.di.ə/", "kênh truyền thông sở hữu", "Your blog and email list are valuable owned media.", "Blog và danh sách email là kênh sở hữu quý giá.", "PESO Model", "fa-globe"),
+          makeWord("m42", "paid media", "noun", "/peɪd ˈmiː.di.ə/", "truyền thông trả phí", "Paid media gives immediate reach for new launches.", "Truyền thông trả phí mang lại độ phủ ngay khi ra mắt.", "PESO Model", "fa-wallet"),
+          makeWord("m43", "media kit", "noun", "/ˈmiː.di.ə kɪt/", "bộ tài liệu truyền thông", "Send the media kit with logos and approved photos.", "Gửi bộ tài liệu truyền thông kèm logo và ảnh chuẩn.", "PR Tools", "fa-folder-open"),
+          makeWord("m44", "brief", "noun", "/briːf/", "bản tóm tắt yêu cầu dự án", "The creative brief outlines goals, budget, and timeline.", "Bản brief sáng tạo nêu rõ mục tiêu, ngân sách và tiến độ.", "Agency", "fa-file-lines"),
+          makeWord("m45", "brand voice", "noun", "/brænd vɔɪs/", "giọng điệu thương hiệu", "A friendly brand voice suits lifestyle products.", "Giọng điệu thân thiện phù hợp với sản phẩm phong cách sống.", "Branding", "fa-volume-high"),
+          makeWord("m46", "jingle", "noun", "/ˈdʒɪŋ.ɡəl/", "giai điệu quảng cáo ngắn", "That radio jingle is stuck in everyone's head.", "Giai đoạn quảng cáo radio đó cứ vang mãi trong đầu mọi người.", "Radio/TV Ad", "fa-music"),
+          makeWord("m47", "collateral", "noun", "/kəˈlæt.ər.əl/", "ấn phẩm hỗ trợ bán hàng", "Sales collateral includes brochures and pitch decks.", "Ấn phẩm hỗ trợ gồm tờ rơi và slide giới thiệu.", "Trade Marketing", "fa-book"),
+          makeWord("m48", "newsletter", "noun", "/ˈnjuːzˌlet.ər/", "bản tin email định kỳ", "Our weekly newsletter keeps subscribers engaged.", "Bản tin hàng tuần giữ cho người đăng ký luôn gắn kết.", "Email Marketing", "fa-envelope"),
+          makeWord("m49", "co-branding", "noun", "/kəʊˈbræn.dɪŋ/", "hợp tác đồng thương hiệu", "Co-branding combines two loyal customer bases.", "Đồng thương hiệu kết hợp hai tệp khách hàng trung thành.", "Brand Partnership", "fa-people-arrows"),
+          makeWord("m50", "public opinion", "noun", "/ˈpʌb.lɪk əˈpɪn.jən/", "dư luận công chúng", "Monitoring public opinion helps brands react wisely.", "Theo dõi dư luận giúp thương hiệu phản ứng khôn ngoan.", "Public Relations", "fa-scale-balanced")
+        ]
+      },
+      {
+        id: 2,
+        title: "Chương 2: Digital & E-Commerce",
+        shortTitle: "Digital & E-Com",
+        desc: "50 thuật ngữ thực chiến về quảng cáo số, thương mại điện tử, phễu chuyển đổi và tối ưu tăng trưởng.",
+        icon: "fa-laptop-code",
+        words: [
+          makeWord("d1", "conversion", "noun", "/kənˈvɜː.ʃən/", "sự chuyển đổi", "Free shipping raised our conversion rate from 2.7% to 3.4%.", "Miễn phí vận chuyển đã nâng tỷ lệ chuyển đổi từ 2,7% lên 3,4%.", "Phễu bán hàng", "fa-filter"),
+          makeWord("d2", "traffic", "noun", "/ˈtræf.ɪk/", "lưu lượng truy cập", "Google still sends massive organic traffic to blogs.", "Google vẫn mang lại lượng truy cập tự nhiên khổng lồ cho các blog.", "SEO, Analytics", "fa-arrow-trend-up"),
+          makeWord("d3", "retention", "noun", "/rɪˈten.ʃən/", "khả năng giữ chân khách hàng", "Cohort analysis measures customer retention over time.", "Phân tích Cohort đo lường khả năng giữ chân khách hàng theo thời gian.", "CRM, LTV", "fa-magnet"),
+          makeWord("d4", "optimize", "verb", "/ˈɒp.tɪ.maɪz/", "tối ưu hóa", "We need to optimize this landing page for mobile users.", "Chúng ta cần tối ưu trang đích này cho người dùng di động.", "UX, CRO", "fa-sliders"),
+          makeWord("d5", "funnel", "noun", "/ˈfʌn.əl/", "phễu chuyển đổi", "We found a big drop inside the checkout funnel.", "Chúng tôi phát hiện điểm rơi lớn trong phễu thanh toán.", "E-Commerce", "fa-filter-circle-dollar"),
+          makeWord("d6", "impression", "noun", "/ɪmˈpreʃ.ən/", "lượt hiển thị", "The video ad reached one million impressions.", "Quảng cáo video đạt một triệu lượt hiển thị.", "Paid Ads", "fa-eye"),
+          makeWord("d7", "click-through rate", "noun", "/klɪk θruː reɪt/", "tỷ lệ nhấp chuột (CTR)", "A stronger thumbnail improved the click-through rate.", "Ảnh bìa tốt hơn đã cải thiện tỷ lệ nhấp chuột.", "Ads & SEO", "fa-computer-mouse"),
+          makeWord("d8", "bounce rate", "noun", "/baʊns reɪt/", "tỷ lệ thoát trang", "Slow loading speed pushes the bounce rate higher.", "Tốc độ tải chậm đẩy tỷ lệ thoát trang tăng cao.", "GA4", "fa-right-from-bracket"),
+          makeWord("d9", "landing page", "noun", "/ˈlæn.dɪŋ peɪdʒ/", "trang đích", "Send ad clicks to a dedicated landing page.", "Hãy điều hướng lượt nhấp quảng cáo về một trang đích riêng.", "CRO", "fa-window-maximize"),
+          makeWord("d10", "checkout", "noun", "/ˈtʃek.aʊt/", "bước thanh toán", "A one-page checkout reduces abandoned carts.", "Thanh toán một trang giúp giảm tình trạng bỏ giỏ hàng.", "E-Commerce", "fa-credit-card"),
+          makeWord("d11", "cart abandonment", "noun", "/kɑːt əˈbæn.dən.mənt/", "bỏ rơi giỏ hàng", "Unexpected shipping fees cause cart abandonment.", "Phí vận chuyển bất ngờ gây bỏ giỏ hàng.", "E-Commerce", "fa-cart-arrow-down"),
+          makeWord("d12", "remarketing", "noun", "/riːˈmɑː.kɪ.tɪŋ/", "tiếp thị lại", "Remarketing reminds visitors about viewed items.", "Tiếp thị lại nhắc khách nhớ về sản phẩm đã xem.", "Digital Ads", "fa-arrows-spin"),
+          makeWord("d13", "retargeting", "noun", "/riːˈtɑː.ɡɪ.tɪŋ/", "nhắm lại mục tiêu", "Use retargeting ads for people who abandoned checkout.", "Dùng quảng cáo retargeting cho người bỏ bước thanh toán.", "Paid Media", "fa-bullseye"),
+          makeWord("d14", "algorithm", "noun", "/ˈæl.ɡə.rɪ.ðəm/", "thuật toán", "The social media algorithm favors engaging videos.", "Thuật toán mạng xã hội ưu tiên video nhiều tương tác.", "Platforms", "fa-microchip"),
+          makeWord("d15", "marketplace", "noun", "/ˈmɑː.kɪt.pleɪs/", "sàn thương mại điện tử", "They sell directly on a major local marketplace.", "Họ bán trực tiếp trên một sàn thương mại điện tử lớn.", "Shopee, Lazada", "fa-store"),
+          makeWord("d16", "fulfillment", "noun", "/fʊlˈfɪl.mənt/", "xử lý và giao đơn hàng", "Fast fulfillment leads to better buyer reviews.", "Xử lý đơn nhanh giúp có đánh giá tốt hơn từ người mua.", "Logistics", "fa-box"),
+          makeWord("d17", "dropshipping", "noun", "/ˈdrɒpˌʃɪp.ɪŋ/", "bán hàng không giữ kho", "Dropshipping lowers startup inventory costs.", "Dropshipping giảm chi phí tồn kho khi khởi nghiệp.", "E-Com Model", "fa-truck-fast"),
+          makeWord("d18", "subscription", "noun", "/səbˈskrɪp.ʃən/", "mô hình đăng ký định kỳ", "Subscription boxes create predictable monthly revenue.", "Hộp đăng ký định kỳ tạo doanh thu tháng ổn định.", "SaaS / E-Com", "fa-repeat"),
+          makeWord("d19", "upsell", "verb", "/ˈʌp.sel/", "bán nâng cấp", "Try to upsell a larger size during checkout.", "Hãy thử bán nâng cấp kích cỡ lớn hơn khi thanh toán.", "Sales", "fa-circle-arrow-up"),
+          makeWord("d20", "cross-sell", "verb", "/ˈkrɒs.sel/", "bán chéo sản phẩm", "Cross-sell matching socks with running shoes.", "Bán chéo vớ đi kèm với giày chạy bộ.", "E-Commerce", "fa-shuffle"),
+          makeWord("d21", "voucher", "noun", "/ˈvaʊ.tʃər/", "mã giảm giá", "Apply this voucher to save ten percent.", "Áp dụng mã giảm giá này để tiết kiệm mười phần trăm.", "Promotion", "fa-ticket"),
+          makeWord("d22", "cashback", "noun", "/ˈkæʃ.bæk/", "hoàn tiền", "E-wallets offer cashback to attract young shoppers.", "Ví điện tử tặng hoàn tiền để hút khách trẻ.", "Fintech / E-Com", "fa-coins"),
+          makeWord("d23", "mobile-first", "adj", "/ˈməʊ.baɪl fɜːst/", "ưu tiên di động", "Adopt a mobile-first layout for all product pages.", "Áp dụng giao diện ưu tiên di động cho mọi trang sản phẩm.", "UX Design", "fa-mobile-screen"),
+          makeWord("d24", "call-to-action", "noun", "/kɔːl tuː ˈæk.ʃən/", "lời kêu gọi hành động (CTA)", "Make your call-to-action button bright and clear.", "Hãy làm nút CTA nổi bật và rõ ràng.", "Conversion", "fa-hand-point-up"),
+          makeWord("d25", "cookie", "noun", "/ˈkʊk.i/", "tệp lưu dấu trình duyệt", "Browser cookies track returning website visitors.", "Cookie trình duyệt theo dõi khách quay lại trang web.", "Tracking", "fa-cookie-bite"),
+          makeWord("d26", "pixel", "noun", "/ˈpɪk.səl/", "mã theo dõi chuyển đổi", "Install the tracking pixel before starting ads.", "Cài mã pixel theo dõi trước khi bắt đầu chạy quảng cáo.", "Meta/Google Ads", "fa-code"),
+          makeWord("d27", "affiliate", "noun", "/əˈfɪl.i.ət/", "tiếp thị liên kết", "Affiliate partners earn a commission per sale.", "Đối tác affiliate nhận hoa hồng trên mỗi đơn hàng.", "Performance", "fa-link"),
+          makeWord("d28", "commission", "noun", "/kəˈmɪʃ.ən/", "hoa hồng bán hàng", "Creators earn a ten percent commission on referrals.", "Nhà sáng tạo nhận 10% hoa hồng từ đơn giới thiệu.", "Affiliate", "fa-hand-holding-dollar"),
+          makeWord("d29", "lifetime value", "noun", "/ˈlaɪf.taɪm ˈvæl.juː/", "giá trị vòng đời khách (LTV)", "Repeat buyers drive higher customer lifetime value.", "Khách mua lại giúp tăng giá trị vòng đời khách hàng.", "Retention", "fa-infinity"),
+          makeWord("d30", "churn rate", "noun", "/tʃɜːn reɪt/", "tỷ lệ rời bỏ", "Lowering churn rate boosts annual profit.", "Giảm tỷ lệ rời bỏ giúp tăng lợi nhuận năm.", "SaaS / CRM", "fa-user-minus"),
+          makeWord("d31", "average order value", "noun", "/ˈæv.ər.ɪdʒ ˈɔː.dər ˈvæl.juː/", "giá trị đơn trung bình (AOV)", "Product bundles increase average order value.", "Gói combo giúp tăng giá trị đơn hàng trung bình.", "E-Commerce", "fa-receipt"),
+          makeWord("d32", "return on ad spend", "noun", "/rɪˈtɜːn ɒn æd spend/", "lợi tức chi tiêu quảng cáo (ROAS)", "Our return on ad spend reached 4.2x last quarter.", "ROAS của chúng tôi đạt 4,2 lần quý trước.", "Paid Ads", "fa-sack-dollar"),
+          makeWord("d33", "cost per click", "noun", "/kɒst pɜː klɪk/", "chi phí mỗi lượt nhấp (CPC)", "Better ad quality lowers your cost per click.", "Chất lượng quảng cáo tốt hơn làm giảm CPC.", "PPC", "fa-dollar-sign"),
+          makeWord("d34", "cost per acquisition", "noun", "/kɒst pɜː ˌæk.wɪˈzɪʃ.ən/", "chi phí mỗi khách hàng mới (CPA)", "Track cost per acquisition across every channel.", "Theo dõi chi phí thu hút khách mới trên từng kênh.", "Performance", "fa-calculator"),
+          makeWord("d35", "lead magnet", "noun", "/liːd ˈmæɡ.nət/", "tài liệu thu thập thông tin khách", "A free e-book works well as a lead magnet.", "Một cuốn e-book miễn phí là mồi thu lead hiệu quả.", "Inbound", "fa-magnet"),
+          makeWord("d36", "webinar", "noun", "/ˈweb.ɪ.nɑːr/", "hội thảo trực tuyến", "We hosted a live webinar for 500 attendees.", "Chúng tôi tổ chức webinar trực tiếp cho 500 người.", "B2B Digital", "fa-video"),
+          makeWord("d37", "automation", "noun", "/ˌɔː.təˈmeɪ.ʃən/", "tự động hóa marketing", "Email automation saves hours of manual follow-up.", "Tự động hóa email tiết kiệm hàng giờ chăm sóc thủ công.", "Martech", "fa-gears"),
+          makeWord("d38", "chatbot", "noun", "/ˈtʃæt.bɒt/", "trợ lý trò chuyện tự động", "A chatbot answers common shipping questions 24/7.", "Chatbot trả lời các câu hỏi giao hàng phổ biến 24/7.", "Customer Support", "fa-robot"),
+          makeWord("d39", "analytics", "noun", "/ˌæn.əˈlɪt.ɪks/", "phân tích số liệu số", "Web analytics show which pages drive sales.", "Phân tích web cho thấy trang nào tạo ra doanh số.", "GA4", "fa-chart-line"),
+          makeWord("d40", "attribution", "noun", "/ˌæt.rɪˈbjuː.ʃən/", "phân bổ nguồn chuyển đổi", "Multi-touch attribution credits every marketing channel.", "Mô hình phân bổ đa chạm ghi nhận công sức từng kênh.", "Measurement", "fa-share-nodes"),
+          makeWord("d41", "programmatic", "adj", "/ˌprəʊ.ɡrəˈmæt.ɪk/", "mua quảng cáo tự động", "Programmatic ads buy placements in milliseconds.", "Quảng cáo programmatic mua vị trí hiển thị trong tích tắc.", "AdTech", "fa-bolt"),
+          makeWord("d42", "native ad", "noun", "/ˈneɪ.tɪv æd/", "quảng cáo tự nhiên hòa nhập nội dung", "A native ad matches the look of editorial articles.", "Quảng cáo tự nhiên có hình thức khớp với bài báo.", "Digital Ads", "fa-layer-group"),
+          makeWord("d43", "livestream", "noun", "/ˈlaɪv.striːm/", "phát trực tiếp bán hàng", "Livestream shopping is booming across Southeast Asia.", "Bán hàng qua livestream đang bùng nổ ở Đông Nam Á.", "Social Commerce", "fa-tower-broadcast"),
+          makeWord("d44", "flash sale", "noun", "/flæʃ seɪl/", "đợt giảm giá chớp nhoáng", "The midnight flash sale sold out in ten minutes.", "Đợt flash sale nửa đêm bán hết trong mười phút.", "E-Commerce", "fa-stopwatch"),
+          makeWord("d45", "inventory", "noun", "/ˈɪn.vən.tər.i/", "hàng tồn kho", "Sync website inventory with warehouse stock.", "Đồng bộ tồn kho website với kho thực tế.", "Operations", "fa-warehouse"),
+          makeWord("d46", "user experience", "noun", "/ˈjuː.zər ɪkˈspɪə.ri.əns/", "trải nghiệm người dùng (UX)", "Clean menus improve user experience on mobile.", "Menu gọn gàng cải thiện trải nghiệm người dùng di động.", "UI/UX", "fa-face-smile"),
+          makeWord("d47", "responsive", "adj", "/rɪˈspɒn.sɪv/", "tương thích mọi màn hình", "Every store needs a responsive web design.", "Mọi cửa hàng đều cần thiết kế web tương thích đa thiết bị.", "Web Design", "fa-tablet-screen-button"),
+          makeWord("d48", "payment gateway", "noun", "/ˈpeɪ.mənt ˈɡeɪt.weɪ/", "cổng thanh toán", "A secure payment gateway protects card data.", "Cổng thanh toán an toàn bảo vệ dữ liệu thẻ.", "E-Commerce", "fa-lock"),
+          makeWord("d49", "wishlist", "noun", "/ˈwɪʃ.lɪst/", "danh sách yêu thích", "Buyers save gift ideas to their wishlist.", "Người mua lưu ý tưởng quà tặng vào danh sách yêu thích.", "Shop UI", "fa-heart"),
+          makeWord("d50", "dynamic pricing", "noun", "/daɪˈnæm.ɪk ˈpraɪ.sɪŋ/", "định giá linh hoạt theo cầu", "Airlines and platforms use dynamic pricing daily.", "Hãng bay và sàn dùng định giá linh hoạt hàng ngày.", "Pricing", "fa-tags")
+        ]
+      },
+      {
+        id: 3,
+        title: "Chương 3: Marketing Research",
+        shortTitle: "Research",
+        desc: "50 từ vựng chuyên sâu về khảo sát, thống kê, đọc biểu đồ, phân tích hành vi và kiểm chứng giả thuyết.",
+        icon: "fa-chart-pie",
+        words: [
+          makeWord("r1", "insight", "noun", "/ˈɪn.saɪt/", "sự thật ngầm hiểu", "A good insight is a sentence that changes what you do next.", "Một insight tốt là câu nhận định giúp thay đổi hành động tiếp theo.", "Báo cáo nghiên cứu", "fa-lightbulb"),
+          makeWord("r2", "correlation", "noun", "/ˌkɒr.əˈleɪ.ʃən/", "mối tương quan", "Correlation does not always mean causation in data analysis.", "Mối tương quan không phải lúc nào cũng đồng nghĩa với nhân quả.", "Thống kê", "fa-diagram-project"),
+          makeWord("r3", "sample", "noun", "/ˈsɑːm.pəl/", "mẫu khảo sát", "A tiny sample can make luck look like real skill.", "Một mẫu quá nhỏ có thể khiến sự may mắn trông giống kỹ năng thật.", "Định lượng", "fa-vial"),
+          makeWord("r4", "evidence", "noun", "/ˈev.ɪ.dəns/", "bằng chứng", "Run an A/B test to gather real evidence before scaling.", "Hãy chạy A/B test để thu thập bằng chứng thực tế trước khi mở rộng.", "Kiểm chứng", "fa-magnifying-glass-chart"),
+          makeWord("r5", "hypothesis", "noun", "/haɪˈpɒθ.ə.sɪs/", "giả thuyết nghiên cứu", "Test your hypothesis with real user data.", "Kiểm chứng giả thuyết của bạn bằng dữ liệu người dùng thật.", "Phương pháp NCKH", "fa-flask"),
+          makeWord("r6", "causation", "noun", "/kɔːˈzeɪ.ʃən/", "quan hệ nhân quả", "Only controlled experiments can prove causation.", "Chỉ thí nghiệm có kiểm soát mới chứng minh được nhân quả.", "Thống kê", "fa-arrow-right"),
+          makeWord("r7", "survey", "noun", "/ˈsɜː.veɪ/", "cuộc khảo sát", "Send a short survey after order delivery.", "Gửi một khảo sát ngắn sau khi giao hàng.", "Thu thập dữ liệu", "fa-clipboard-list"),
+          makeWord("r8", "questionnaire", "noun", "/ˌkwes.tʃəˈneər/", "bảng câu hỏi", "Keep your questionnaire clear and unbiased.", "Giữ bảng câu hỏi rõ ràng và không thiên lệch.", "Khảo sát", "fa-file-circle-question"),
+          makeWord("r9", "respondent", "noun", "/rɪˈspɒn.dənt/", "người trả lời khảo sát", "Each respondent took five minutes to finish.", "Mỗi người trả lời mất năm phút để hoàn thành.", "Mẫu khảo sát", "fa-user"),
+          makeWord("r10", "population", "noun", "/ˌpɒp.jʊˈleɪ.ʃən/", "tổng thể nghiên cứu", "Your sample should represent the target population.", "Mẫu cần đại diện cho tổng thể mục tiêu.", "Thống kê", "fa-users-viewfinder"),
+          makeWord("r11", "qualitative", "adj", "/ˈkwɒl.ɪ.tə.tɪv/", "định tính", "Qualitative research explains why customers hesitate.", "Nghiên cứu định tính giải thích vì sao khách hàng do dự.", "Phỏng vấn sâu", "fa-comments"),
+          makeWord("r12", "quantitative", "adj", "/ˈkwɒn.tɪ.tə.tɪv/", "định lượng", "Quantitative data measures how many people buy.", "Dữ liệu định lượng đo lường số lượng người mua.", "Số liệu thống kê", "fa-chart-bar"),
+          makeWord("r13", "focus group", "noun", "/ˈfəʊ.kəs ɡruːp/", "nhóm thảo luận tập trung", "A focus group shared honest thoughts on packaging.", "Nhóm thảo luận chia sẻ suy nghĩ thật về bao bì.", "Định tính", "fa-people-line"),
+          makeWord("r14", "interview", "noun", "/ˈɪn.tə.vjuː/", "cuộc phỏng vấn sâu", "Conduct a 20-minute interview with loyal buyers.", "Thực hiện phỏng vấn 20 phút với khách trung thành.", "Thu thập insight", "fa-microphone-lines"),
+          makeWord("r15", "bias", "noun", "/ˈbaɪ.əs/", "thiên lệch dữ liệu", "Leading questions create bias in survey answers.", "Câu hỏi dẫn dắt tạo thiên lệch trong kết quả.", "Chất lượng dữ liệu", "fa-scale-unbalanced"),
+          makeWord("r16", "benchmark", "noun", "/ˈbentʃ.mɑːk/", "mức chuẩn đối chiếu", "Compare conversion against the industry benchmark.", "So sánh chuyển đổi với mức chuẩn của ngành.", "So sánh", "fa-ruler-horizontal"),
+          makeWord("r17", "cohort", "noun", "/ˈkəʊ.hɔːt/", "nhóm khách cùng thời điểm", "The January cohort retained better than February.", "Nhóm khách tháng 1 giữ chân tốt hơn tháng 2.", "Cohort Analysis", "fa-layer-group"),
+          makeWord("r18", "segment", "noun", "/ˈseɡ.mənt/", "phân khúc khách hàng", "High-income buyers form a separate segment.", "Người mua thu nhập cao tạo thành phân khúc riêng.", "Phân tích", "fa-chart-pie"),
+          makeWord("r19", "variable", "noun", "/ˈveə.ri.ə.bəl/", "biến số", "Change only one variable during an A/B test.", "Chỉ thay đổi một biến số trong khi làm A/B test.", "Thực nghiệm", "fa-square-root-variable"),
+          makeWord("r20", "outlier", "noun", "/ˈaʊtˌlaɪ.ər/", "giá trị ngoại lai", "Remove the extreme outlier before calculating averages.", "Loại bỏ giá trị ngoại lai trước khi tính trung bình.", "Thống kê", "fa-circle-dot"),
+          makeWord("r21", "median", "noun", "/ˈmiː.di.ən/", "trung vị", "The median salary resists skew from billionaires.", "Mức lương trung vị ít bị lệch bởi người siêu giàu.", "Thống kê", "fa-grip-lines-vertical"),
+          makeWord("r22", "mean", "noun", "/miːn/", "giá trị trung bình", "Check both the mean and the median order size.", "Kiểm tra cả trung bình và trung vị giá trị đơn.", "Thống kê", "fa-calculator"),
+          makeWord("r23", "variance", "noun", "/ˈveə.ri.əns/", "phương sai, độ biến động", "High variance shows unstable weekly demand.", "Biến động cao cho thấy nhu cầu tuần không ổn định.", "Thống kê", "fa-wave-square"),
+          makeWord("r24", "trend", "noun", "/trend/", "xu hướng", "Spot the long-term trend before reacting to noise.", "Nhìn xu hướng dài hạn trước khi phản ứng với nhiễu.", "Đọc biểu đồ", "fa-arrow-trend-up"),
+          makeWord("r25", "seasonality", "noun", "/ˌsiː.zənˈæl.ə.ti/", "tính mùa vụ", "Holiday sales reflect strong seasonality.", "Doanh số dịp lễ phản ánh rõ tính mùa vụ.", "Dự báo", "fa-calendar-days"),
+          makeWord("r26", "forecast", "noun", "/ˈfɔː.kɑːst/", "dự báo", "Adjust next quarter's inventory forecast.", "Điều chỉnh dự báo tồn kho quý sau.", "Lập kế hoạch", "fa-cloud-sun"),
+          makeWord("r27", "primary data", "noun", "/ˈpraɪ.mə.ri ˈdeɪ.tə/", "dữ liệu sơ cấp", "Surveys and interviews produce primary data.", "Khảo sát và phỏng vấn tạo ra dữ liệu sơ cấp.", "Nguồn dữ liệu", "fa-database"),
+          makeWord("r28", "secondary data", "noun", "/ˈsek.ən.dər.i ˈdeɪ.tə/", "dữ liệu thứ cấp", "Published market reports count as secondary data.", "Báo cáo thị trường đã xuất bản là dữ liệu thứ cấp.", "Desk Research", "fa-book"),
+          makeWord("r29", "reliability", "noun", "/rɪˌlaɪ.əˈbɪl.ə.ti/", "độ tin cậy lặp lại", "High reliability means consistent test results.", "Độ tin cậy cao nghĩa là kết quả đo nhất quán.", "Thang đo", "fa-check-double"),
+          makeWord("r30", "validity", "noun", "/vəˈlɪd.ə.ti/", "tính hợp lệ", "Check validity to ensure questions measure the right thing.", "Kiểm tra tính hợp lệ để đảm bảo đo đúng thứ cần đo.", "Thiết kế khảo sát", "fa-shield-check"),
+          makeWord("r31", "margin of error", "noun", "/ˈmɑː.dʒɪn əv ˈer.ər/", "biên độ sai số", "Larger samples shrink the margin of error.", "Mẫu lớn hơn làm giảm biên độ sai số.", "Thống kê", "fa-plus-minus"),
+          makeWord("r32", "confidence level", "noun", "/ˈkɒn.fɪ.dəns ˈlev.əl/", "mức độ tin cậy", "Researchers often target a 95% confidence level.", "Nhà nghiên cứu thường chọn mức tin cậy 95%.", "Kiểm định", "fa-gauge-high"),
+          makeWord("r33", "methodology", "noun", "/ˌmeθ.əˈdɒl.ə.dʒi/", "phương pháp luận", "Explain your research methodology transparently.", "Giải thích phương pháp nghiên cứu một cách minh bạch.", "Báo cáo", "fa-sitemap"),
+          makeWord("r34", "finding", "noun", "/ˈfaɪn.dɪŋ/", "phát hiện nghiên cứu", "Highlight the key finding at the top of the report.", "Nêu nổi bật phát hiện chính ngay đầu báo cáo.", "Báo cáo", "fa-lightbulb"),
+          makeWord("r35", "metric", "noun", "/ˈmet.rɪk/", "chỉ số đo lường", "Pick one north-star metric per business goal.", "Chọn một chỉ số trọng tâm cho mỗi mục tiêu.", "KPI", "fa-chart-simple"),
+          makeWord("r36", "dashboard", "noun", "/ˈdæʃ.bɔːd/", "bảng điều khiển dữ liệu", "Review the weekly sales dashboard every Monday.", "Xem bảng điều khiển doanh số mỗi sáng thứ Hai.", "BI", "fa-table-columns"),
+          makeWord("r37", "visualization", "noun", "/ˌvɪʒ.u.əl.aɪˈzeɪ.ʃən/", "trực quan hóa dữ liệu", "Good visualization reveals patterns instantly.", "Trực quan hóa tốt giúp lộ rõ quy luật ngay.", "Charting", "fa-chart-area"),
+          makeWord("r38", "bar chart", "noun", "/bɑː tʃɑːt/", "biểu đồ cột", "A bar chart compares sales across regions.", "Biểu đồ cột so sánh doanh số giữa các vùng.", "Loại biểu đồ", "fa-chart-column"),
+          makeWord("r39", "line chart", "noun", "/laɪn tʃɑːt/", "biểu đồ đường", "Use a line chart to show growth over months.", "Dùng biểu đồ đường thể hiện tăng trưởng theo tháng.", "Loại biểu đồ", "fa-chart-line"),
+          makeWord("r40", "waterfall chart", "noun", "/ˈwɔː.tə.fɔːl tʃɑːt/", "biểu đồ thác nước", "A waterfall chart breaks revenue gains and losses.", "Biểu đồ thác nước tách rõ phần tăng và giảm doanh thu.", "Phân tích biến động", "fa-bars-staggered"),
+          makeWord("r41", "truncated axis", "noun", "/trʌŋˈkeɪ.tɪd ˈæk.sɪs/", "trục tung bị cắt", "A truncated axis exaggerates tiny differences.", "Trục bị cắt làm phóng đại các chênh lệch nhỏ.", "Bẫy biểu đồ", "fa-scissors"),
+          makeWord("r42", "demographics", "noun", "/ˌdem.əˈɡræf.ɪks/", "nhân khẩu học", "Demographics include age, gender, and income.", "Nhân khẩu học gồm tuổi, giới tính và thu nhập.", "Phân khúc", "fa-address-card"),
+          makeWord("r43", "psychographics", "noun", "/ˌsaɪ.kəʊˈɡræf.ɪks/", "tâm lý học khách hàng", "Psychographics capture values and lifestyle choices.", "Tâm lý học khách hàng ghi nhận giá trị và lối sống.", "Insight", "fa-brain"),
+          makeWord("r44", "behavior", "noun", "/bɪˈheɪ.vjər/", "hành vi người tiêu dùng", "Study online shopping behavior across seasons.", "Nghiên cứu hành vi mua sắm trực tuyến qua các mùa.", "Consumer Research", "fa-person-walking"),
+          makeWord("r45", "sentiment", "noun", "/ˈsen.tɪ.mənt/", "cảm xúc / thái độ dư luận", "Track brand sentiment across social comments.", "Theo dõi cảm xúc thương hiệu qua bình luận mạng.", "Social Listening", "fa-face-meh"),
+          makeWord("r46", "observation", "noun", "/ˌɒb.zəˈveɪ.ʃən/", "phương pháp quan sát", "In-store observation shows how shoppers compare prices.", "Quan sát tại cửa hàng cho thấy cách khách so giá.", "Định tính", "fa-binoculars"),
+          makeWord("r47", "ab testing", "noun", "/eɪ biː ˈtes.tɪŋ/", "thử nghiệm đối chứng A/B", "Run A/B testing on two email subject lines.", "Chạy thử nghiệm A/B cho hai tiêu đề email.", "Thực nghiệm", "fa-code-compare"),
+          makeWord("r48", "control group", "noun", "/kənˈtrəʊl ɡruːp/", "nhóm đối chứng", "Compare the promo group with the control group.", "So sánh nhóm nhận khuyến mãi với nhóm đối chứng.", "Thực nghiệm", "fa-user-shield"),
+          makeWord("r49", "net promoter score", "noun", "/net prəˈməʊ.tər skɔːr/", "chỉ số hài lòng khách hàng (NPS)", "Net promoter score predicts word-of-mouth referrals.", "Chỉ số NPS dự đoán khả năng giới thiệu truyền miệng.", "Loyalty", "fa-star-half-stroke"),
+          makeWord("r50", "triangulation", "noun", "/traɪˌæŋ.ɡjʊˈleɪ.ʃən/", "kiểm chứng chéo nhiều nguồn", "Triangulation combines surveys, interviews, and sales data.", "Kiểm chứng chéo kết hợp khảo sát, phỏng vấn và số bán.", "Chất lượng nghiên cứu", "fa-triangle-exclamation")
+        ]
+      },
+      {
+        id: 4,
+        title: "Chương 4: Học thuật & Hệ thống (MIS)",
+        shortTitle: "Học thuật & MIS",
+        desc: "50 từ vựng nền tảng về cơ sở dữ liệu, hệ thống thông tin quản lý (MIS), SQL và viết báo cáo học thuật.",
+        icon: "fa-database",
+        words: [
+          makeWord("a1", "database", "noun", "/ˈdeɪ.tə.beɪs/", "cơ sở dữ liệu", "Every modern company stores orders in a relational database.", "Mọi doanh nghiệp hiện đại đều lưu đơn hàng trong cơ sở dữ liệu quan hệ.", "MIS, SQL", "fa-database"),
+          makeWord("a2", "query", "noun", "/ˈkwɪə.ri/", "câu truy vấn", "Use an SQL query to filter loyal customers in Ho Chi Minh City.", "Dùng truy vấn SQL để lọc khách hàng trung thành tại TP.HCM.", "SQL", "fa-terminal"),
+          makeWord("a3", "analyze", "verb", "/ˈæn.ə.laɪz/", "phân tích", "Analysts analyze weekly sales trends to spot hidden drops.", "Nhà phân tích xem xét xu hướng doanh số tuần để phát hiện điểm giảm ẩn.", "Học thuật", "fa-microscope"),
+          makeWord("a4", "credible", "adj", "/ˈkred.ə.bəl/", "đáng tin cậy", "Always cite credible sources in your research paper.", "Hãy luôn trích dẫn các nguồn đáng tin cậy trong bài nghiên cứu.", "Học thuật", "fa-award"),
+          makeWord("a5", "table", "noun", "/ˈteɪ.bəl/", "bảng dữ liệu", "Store customer profiles in a dedicated table.", "Lưu hồ sơ khách hàng trong một bảng dữ liệu riêng.", "SQL / RDBMS", "fa-table"),
+          makeWord("a6", "schema", "noun", "/ˈskiː.mə/", "lược đồ cơ sở dữ liệu", "Design the database schema before writing code.", "Thiết kế lược đồ cơ sở dữ liệu trước khi viết code.", "Thiết kế HTTT", "fa-sitemap"),
+          makeWord("a7", "primary key", "noun", "/ˈpraɪ.mə.ri kiː/", "khóa chính", "Each order needs a unique primary key.", "Mỗi đơn hàng cần một khóa chính duy nhất.", "RDBMS", "fa-key"),
+          makeWord("a8", "foreign key", "noun", "/ˈfɒr.ən kiː/", "khóa ngoại", "A foreign key links orders back to customers.", "Khóa ngoại liên kết đơn hàng với khách hàng.", "RDBMS", "fa-link"),
+          makeWord("a9", "relationship", "noun", "/rɪˈleɪ.ʃən.ʃɪp/", "mối quan hệ giữa các bảng", "One customer can have a one-to-many relationship with orders.", "Một khách có thể có quan hệ một-nhiều với đơn hàng.", "ERD", "fa-code-branch"),
+          makeWord("a10", "normalization", "noun", "/ˌnɔː.mə.laɪˈzeɪ.ʃən/", "chuẩn hóa dữ liệu", "Normalization removes duplicate data across tables.", "Chuẩn hóa giúp loại bỏ dữ liệu trùng lặp giữa các bảng.", "Database Design", "fa-layer-group"),
+          makeWord("a11", "redundancy", "noun", "/rɪˈdʌn.dən.si/", "sự dư thừa dữ liệu", "Reduce redundancy to keep records accurate.", "Giảm dư thừa để giữ bản ghi luôn chính xác.", "MIS", "fa-copy"),
+          makeWord("a12", "integrity", "noun", "/ɪnˈteɡ.rə.ti/", "tính toàn vẹn dữ liệu", "Constraints protect data integrity inside the system.", "Ràng buộc bảo vệ tính toàn vẹn dữ liệu trong hệ thống.", "Bảo mật & CSDL", "fa-shield-halved"),
+          makeWord("a13", "constraint", "noun", "/kənˈstreɪnt/", "ràng buộc dữ liệu", "Add a constraint so prices cannot be negative.", "Thêm ràng buộc để giá không thể bị âm.", "SQL", "fa-ban"),
+          makeWord("a14", "transaction", "noun", "/trænˈzæk.ʃən/", "giao dịch hệ thống", "Every payment generates a database transaction.", "Mỗi lần thanh toán tạo ra một giao dịch cơ sở dữ liệu.", "TPS", "fa-money-bill-transfer"),
+          makeWord("a15", "workflow", "noun", "/ˈwɜːk.fləʊ/", "quy trình làm việc", "Automating the approval workflow saves team time.", "Tự động hóa quy trình duyệt giúp tiết kiệm thời gian.", "Quản trị vận hành", "fa-diagram-next"),
+          makeWord("a16", "architecture", "noun", "/ˈɑː.kɪ.tek.tʃər/", "kiến trúc hệ thống", "Cloud architecture scales easily during peak traffic.", "Kiến trúc đám mây mở rộng dễ dàng khi lưu lượng tăng.", "Hệ thống thông tin", "fa-building-columns"),
+          makeWord("a17", "infrastructure", "noun", "/ˈɪn.frəˌstrʌk.tʃər/", "hạ tầng công nghệ", "Strong IT infrastructure supports remote work.", "Hạ tầng CNTT vững chắc hỗ trợ làm việc từ xa.", "CNTT doanh nghiệp", "fa-server"),
+          makeWord("a18", "cloud computing", "noun", "/klaʊd kəmˈpjuː.tɪŋ/", "điện toán đám mây", "Cloud computing removes the need for local servers.", "Điện toán đám mây giảm nhu cầu đặt máy chủ tại chỗ.", "Xu hướng MIS", "fa-cloud"),
+          makeWord("a19", "cybersecurity", "noun", "/ˈsaɪ.bə.sɪˌkjʊə.rə.ti/", "an ninh mạng", "Cybersecurity protects customer records from hackers.", "An ninh mạng bảo vệ hồ sơ khách khỏi tin tặc.", "Bảo mật", "fa-user-lock"),
+          makeWord("a20", "encryption", "noun", "/ɪnˈkrɪp.ʃən/", "mã hóa dữ liệu", "Passwords must use strong encryption.", "Mật khẩu phải sử dụng mã hóa mạnh.", "Bảo mật", "fa-lock"),
+          makeWord("a21", "authentication", "noun", "/ɔːˌθen.tɪˈkeɪ.ʃən/", "xác thực người dùng", "Two-factor authentication adds extra account safety.", "Xác thực hai lớp tăng độ an toàn tài khoản.", "Bảo mật", "fa-fingerprint"),
+          makeWord("a22", "backup", "noun", "/ˈbæk.ʌp/", "bản sao lưu dữ liệu", "Schedule a daily backup to prevent data loss.", "Lên lịch sao lưu hàng ngày để tránh mất dữ liệu.", "Quản trị hệ thống", "fa-floppy-disk"),
+          makeWord("a23", "scalability", "noun", "/ˌskeɪ.ləˈbɪl.ə.ti/", "khả năng mở rộng", "Test system scalability before major sales events.", "Kiểm tra khả năng mở rộng trước các đợt bán lớn.", "Kiến trúc HTTT", "fa-up-right-and-down-left-from-center"),
+          makeWord("a24", "integration", "noun", "/ˌɪn.tɪˈɡreɪ.ʃən/", "sự tích hợp hệ thống", "API integration connects the store with shipping apps.", "Tích hợp API kết nối cửa hàng với ứng dụng giao hàng.", "MIS", "fa-plug"),
+          makeWord("a25", "interface", "noun", "/ˈɪn.tə.feɪs/", "giao diện", "A simple interface speeds up employee training.", "Giao diện đơn giản giúp đào tạo nhân viên nhanh hơn.", "Phần mềm", "fa-desktop"),
+          makeWord("a26", "enterprise", "noun", "/ˈen.tə.praɪz/", "doanh nghiệp quy mô lớn", "Enterprise software manages finance, HR, and sales.", "Phần mềm doanh nghiệp quản lý tài chính, nhân sự và bán hàng.", "ERP", "fa-city"),
+          makeWord("a27", "data warehouse", "noun", "/ˈdeɪ.tə ˈweə.haʊs/", "kho dữ liệu", "A data warehouse combines historical company records.", "Kho dữ liệu hợp nhất dữ liệu lịch sử của công ty.", "BI / Analytics", "fa-warehouse"),
+          makeWord("a28", "business intelligence", "noun", "/ˈbɪz.nɪs ɪnˈtel.ɪ.dʒəns/", "trí tuệ kinh doanh (BI)", "Business intelligence turns raw data into dashboards.", "BI biến dữ liệu thô thành bảng điều khiển trực quan.", "MIS", "fa-chart-line"),
+          makeWord("a29", "deployment", "noun", "/dɪˈplɔɪ.mənt/", "việc triển khai hệ thống", "Test carefully before production deployment.", "Kiểm thử kỹ trước khi triển khai chính thức.", "Dự án CNTT", "fa-rocket"),
+          makeWord("a30", "maintenance", "noun", "/ˈmeɪn.tən.əns/", "bảo trì hệ thống", "Regular maintenance reduces unexpected downtime.", "Bảo trì định kỳ giảm thời gian ngừng hoạt động.", "Vận hành HTTT", "fa-wrench"),
+          makeWord("a31", "downtime", "noun", "/ˈdaʊn.taɪm/", "thời gian ngừng hệ thống", "Website downtime directly costs online revenue.", "Thời gian web sập làm mất trực tiếp doanh thu.", "SLA / Vận hành", "fa-power-off"),
+          makeWord("a32", "governance", "noun", "/ˈɡʌv.ən.əns/", "quản trị hệ thống", "Data governance defines who can edit key records.", "Quản trị dữ liệu quy định ai được sửa bản ghi chính.", "MIS", "fa-gavel"),
+          makeWord("a33", "compliance", "noun", "/kəmˈplaɪ.əns/", "sự tuân thủ quy định", "Privacy compliance protects businesses from heavy fines.", "Tuân thủ quyền riêng tư giúp doanh nghiệp tránh bị phạt.", "Pháp lý CNTT", "fa-clipboard-check"),
+          makeWord("a34", "framework", "noun", "/ˈfreɪm.wɜːk/", "khung lý thuyết / hệ thống", "Apply a clear analytical framework to your thesis.", "Áp dụng khung phân tích rõ ràng vào luận văn.", "Học thuật", "fa-table-cells"),
+          makeWord("a35", "theoretical", "adj", "/ˌθɪəˈret.ɪ.kəl/", "mang tính lý thuyết", "Connect theoretical models with real case studies.", "Kết nối mô hình lý thuyết với tình huống thực tế.", "Học thuật", "fa-book-open"),
+          makeWord("a36", "empirical", "adj", "/ɪmˈpɪr.ɪ.kəl/", "dựa trên thực nghiệm", "Include empirical evidence to strengthen your claim.", "Bổ sung bằng chứng thực nghiệm để củng cố luận điểm.", "NCKH", "fa-vials"),
+          makeWord("a37", "citation", "noun", "/saɪˈteɪ.ʃən/", "trích dẫn tài liệu", "Every chart requires a proper source citation.", "Mỗi biểu đồ cần ghi trích dẫn nguồn đầy đủ.", "Tiểu luận", "fa-quote-right"),
+          makeWord("a38", "plagiarism", "noun", "/ˈpleɪ.dʒər.ɪ.zəm/", "đạo văn", "Paraphrase carefully to avoid plagiarism.", "Diễn giải lại cẩn thận để tránh đạo văn.", "Học thuật", "fa-triangle-exclamation"),
+          makeWord("a39", "abstract", "noun", "/ˈæb.strækt/", "tóm tắt nghiên cứu", "The abstract summarizes goals, method, and results.", "Phần tóm tắt nêu mục tiêu, phương pháp và kết quả.", "Bài báo KH", "fa-file-lines"),
+          makeWord("a40", "conclusion", "noun", "/kənˈkluː.ʒən/", "kết luận", "Tie the conclusion directly to your research question.", "Gắn kết luận trực tiếp với câu hỏi nghiên cứu.", "Học thuật", "fa-flag-checkered"),
+          makeWord("a41", "evaluate", "verb", "/ɪˈvæl.ju.eɪt/", "đánh giá", "Evaluate both costs and benefits of the new ERP.", "Đánh giá cả chi phí và lợi ích của hệ thống ERP mới.", "Quản trị dự án", "fa-scale-balanced"),
+          makeWord("a42", "implement", "verb", "/ˈɪm.plɪ.ment/", "thực thi, áp dụng", "It takes six months to implement a company CRM.", "Mất sáu tháng để triển khai CRM toàn công ty.", "Dự án MIS", "fa-list-check"),
+          makeWord("a43", "allocate", "verb", "/ˈæl.ə.keɪt/", "phân bổ nguồn lực", "Allocate budget based on measured channel performance.", "Phân bổ ngân sách dựa trên hiệu suất kênh đã đo.", "Quản trị", "fa-coins"),
+          makeWord("a44", "efficiency", "noun", "/ɪˈfɪʃ.ən.si/", "hiệu suất, sự tối ưu", "Automation improves operational efficiency.", "Tự động hóa cải thiện hiệu suất vận hành.", "Vận hành", "fa-gauge-high"),
+          makeWord("a45", "documentation", "noun", "/ˌdɒk.jʊ.menˈteɪ.ʃən/", "tài liệu kỹ thuật", "Good documentation helps new analysts learn faster.", "Tài liệu tốt giúp chuyên viên mới học nhanh hơn.", "Hệ thống", "fa-book-bookmark"),
+          makeWord("a46", "audit", "noun", "/ˈɔː.dɪt/", "kiểm toán / rà soát hệ thống", "Run a quarterly security audit across all accounts.", "Chạy kiểm tra bảo mật hàng quý trên mọi tài khoản.", "MIS", "fa-magnifying-glass"),
+          makeWord("a47", "join", "verb", "/dʒɔɪn/", "nối bảng dữ liệu (SQL)", "Use a JOIN to combine customer and order tables.", "Dùng lệnh JOIN để kết hợp bảng khách hàng và đơn hàng.", "SQL", "fa-object-group"),
+          makeWord("a48", "trigger", "noun", "/ˈtrɪɡ.ər/", "cơ chế kích hoạt tự động", "A trigger updates stock counts after each order.", "Trigger tự động cập nhật tồn kho sau mỗi đơn hàng.", "Database", "fa-bolt"),
+          makeWord("a49", "index", "noun", "/ˈɪn.deks/", "chỉ mục tăng tốc truy vấn", "An index speeds up searches on large databases.", "Chỉ mục giúp tìm kiếm nhanh hơn trên CSDL lớn.", "SQL Performance", "fa-list-ol"),
+          makeWord("a50", "digital transformation", "noun", "/ˈdɪdʒ.ɪ.təl ˌtræns.fəˈmeɪ.ʃən/", "chuyển đổi số", "Digital transformation reshapes traditional retail models.", "Chuyển đổi số tái định hình mô hình bán lẻ truyền thống.", "Chiến lược MIS", "fa-arrows-rotate")
+        ]
+      },
+      {
+        id: 5,
+        title: "Chương 5: Từ vựng của tôi / Tự thêm",
+        shortTitle: "Từ của tôi",
+        desc: "Tất cả từ vựng bạn tự thêm sẽ luôn xuất hiện tại đây để dễ ôn tập riêng.",
+        icon: "fa-star",
+        words: []
+      },
+      {
+        id: 6,
+        title: "Chương 6: Thuật ngữ SEO & AEO",
+        shortTitle: "SEO & AEO",
+        desc: "Bộ 50 thuật ngữ chuyên ngành SEO, AI SEO (AEO), nghiên cứu từ khóa, nội dung, link building và kỹ thuật website.",
+        icon: "fa-magnifying-glass-chart",
+        words: [
+          makeWord("seo1", "SEO", "noun", "/ˌes.iːˈəʊ/", "Tối ưu hóa công cụ tìm kiếm (Search Engine Optimization).", "Good SEO helps your website rank higher on Google without paying for ads.", "SEO tốt giúp website xếp hạng cao hơn trên Google mà không cần trả phí quảng cáo.", "Digital Marketing", "fa-magnifying-glass"),
+          makeWord("seo2", "AEO", "noun", "/ˌeɪ.iːˈəʊ/", "Tối ưu hóa cho công cụ trả lời bằng AI (AI SEO).", "AEO focuses on getting your brand cited in AI-generated answers.", "AEO tập trung vào việc giúp thương hiệu được trích dẫn trong câu trả lời AI.", "AI Search", "fa-robot"),
+          makeWord("seo3", "AI Overviews", "noun", "/ˌeɪˈaɪ ˈəʊ.və.vjuːz/", "Phần tóm tắt câu trả lời do AI tạo ra ngay đầu trang tìm kiếm Google.", "AI Overviews appear at the top of Google search results for many question queries.", "AI Overviews xuất hiện ở đầu kết quả Google cho nhiều câu hỏi.", "Google Search", "fa-wand-magic-sparkles"),
+          makeWord("seo4", "Crawler", "noun", "/ˈkrɔː.lər/", "Chương trình tự động (Bot) đi thu thập dữ liệu trang web.", "Search engines send a crawler to discover and copy web pages.", "Công cụ tìm kiếm gửi crawler để phát hiện và sao chép các trang web.", "Technical SEO", "fa-spider"),
+          makeWord("seo5", "Search Index", "noun", "/sɜːtʃ ˈɪn.deks/", "Chỉ mục tìm kiếm lưu trữ bản sao các trang web Google đã thu thập.", "If your page is not in the search index, it cannot appear on Google.", "Nếu trang không có trong chỉ mục tìm kiếm, nó không thể hiện trên Google.", "Google Search", "fa-book-atlas"),
+          makeWord("seo6", "Query fan-out", "noun", "/ˈkwɪə.ri fæn aʊt/", "Cơ chế AI tách câu hỏi lớn thành nhiều truy vấn tìm kiếm nhỏ.", "Through query fan-out, AI breaks one prompt into dozens of smaller searches.", "Nhờ query fan-out, AI tách một câu hỏi thành nhiều lượt tìm nhỏ hơn.", "AI Search", "fa-code-branch"),
+          makeWord("seo7", "Backlink", "noun", "/ˈbæk.lɪŋk/", "Liên kết từ website khác trỏ về website của bạn.", "Earning a backlink from a trusted news site boosts your rankings.", "Có backlink từ trang báo uy tín giúp tăng thứ hạng.", "Off-page SEO", "fa-link"),
+          makeWord("seo8", "Search Intent", "noun", "/sɜːtʃ ɪnˈtent/", "Ý định thực sự phía sau từ khóa người dùng tìm.", "Matching search intent is essential to rank in the top 10.", "Đáp ứng đúng ý định tìm kiếm rất quan trọng để lọt top 10.", "Keyword Research", "fa-bullseye"),
+          makeWord("seo9", "User Satisfaction", "noun", "/ˈjuː.zər ˌsæt.ɪsˈfæk.ʃən/", "Mức độ nội dung giải quyết nhanh và trọn vẹn câu hỏi.", "User satisfaction matters much more than hitting a high word count.", "Sự hài lòng người dùng quan trọng hơn việc viết thật dài.", "Ranking Factors", "fa-face-smile"),
+          makeWord("seo10", "Search Volume", "noun", "/sɜːtʃ ˈvɒl.juːm/", "Số lần trung bình một từ khóa được tìm mỗi tháng.", "High search volume does not always guarantee many clicks.", "Lượng tìm kiếm cao không phải lúc nào cũng đảm bảo nhiều lượt nhấp.", "Keyword Research", "fa-chart-column"),
+          makeWord("seo11", "Traffic Potential", "noun", "/ˈtræf.ɪk pəˈten.ʃəl/", "Tổng lượng truy cập thực tế trang top 1 đang nhận được.", "Check traffic potential to see how many visits the top page actually gets.", "Kiểm tra traffic potential để biết trang top 1 thực nhận bao nhiêu lượt truy cập.", "Keyword Research", "fa-arrow-trend-up"),
+          makeWord("seo12", "Business Potential", "noun", "/ˈbɪz.nɪs pəˈten.ʃəl/", "Mức độ dễ gắn sản phẩm tự nhiên vào nội dung từ khóa (0–3).", "We score keywords from 0 to 3 based on their business potential.", "Chúng tôi chấm điểm từ khóa từ 0 đến 3 theo tiềm năng kinh doanh.", "Strategy", "fa-sack-dollar"),
+          makeWord("seo13", "SERP", "noun", "/sɜːp/", "Trang kết quả tìm kiếm (Search Engine Results Page).", "Always analyze the SERP before deciding what content format to write.", "Luôn phân tích SERP trước khi chọn định dạng bài viết.", "Google Search", "fa-list-check"),
+          makeWord("seo14", "Ranking Difficulty", "noun", "/ˈræŋ.kɪŋ ˈdɪf.ɪ.kəl.ti/", "Độ khó cạnh tranh để đưa trang vào top đầu.", "New websites should target keywords with lower ranking difficulty.", "Website mới nên chọn từ khóa có độ khó xếp hạng thấp hơn.", "Keyword Research", "fa-mountain"),
+          makeWord("seo15", "Domain Authority", "noun", "/dəˈmeɪn ɔːˈθɒr.ə.ti/", "Chỉ số đánh giá độ uy tín tổng thể của tên miền.", "A website with strong domain authority can rank faster.", "Website có độ uy tín tên miền cao có thể lên top nhanh hơn.", "Backlinks", "fa-shield-halved"),
+          makeWord("seo16", "Seed Keyword", "noun", "/siːd ˈkiː.wɜːd/", "Từ khóa gốc ngắn gọn để mở rộng danh sách từ khóa.", "Start your research by typing a broad seed keyword into the tool.", "Bắt đầu nghiên cứu bằng cách gõ từ khóa hạt giống vào công cụ.", "Keyword Research", "fa-seedling"),
+          makeWord("seo17", "On-page SEO", "noun", "/ˌɒnˈpeɪdʒ ˌes.iːˈəʊ/", "Tối ưu trực tiếp nội dung và HTML trên từng trang.", "On-page SEO includes putting keywords naturally in your title and URL.", "On-page SEO gồm đặt từ khóa tự nhiên ở tiêu đề và URL.", "Content SEO", "fa-file-code"),
+          makeWord("seo18", "Internal Link", "noun", "/ɪnˈtɜː.nəl lɪŋk/", "Liên kết dẫn giữa các trang trong cùng website.", "Adding an internal link helps Google understand your site structure.", "Thêm liên kết nội bộ giúp Google hiểu cấu trúc web.", "On-page SEO", "fa-diagram-next"),
+          makeWord("seo19", "Content Gap Analysis", "noun", "/ˈkɒn.tent ɡæp əˈnæl.ə.sɪs/", "Phân tích phần nội dung/từ khóa mà đối thủ có nhưng mình thiếu.", "Run a content gap analysis to find missing subtopics for your outline.", "Chạy content gap analysis để tìm các ý còn thiếu cho dàn bài.", "Content Strategy", "fa-puzzle-piece"),
+          makeWord("seo20", "Bottom line up front", "phrase", "/ˈbɒt.əm laɪn ʌp frʌnt/", "BLUF — đưa ngay câu trả lời/kết luận lên đầu mục.", "Using bottom line up front makes content easier for AI to cite.", "Đưa kết luận lên đầu giúp AI dễ trích dẫn nội dung hơn.", "AEO Writing", "fa-bolt"),
+          makeWord("seo21", "Atomic sections", "noun", "/əˈtɒm.ɪk ˈsek.ʃənz/", "Các mục nội dung tự đủ nghĩa khi tách rời khỏi bài.", "Write atomic sections so each paragraph makes sense on its own.", "Viết từng mục độc lập để mỗi đoạn tự đủ nghĩa.", "AEO Structure", "fa-cubes"),
+          makeWord("seo22", "Entity", "noun", "/ˈen.tɪ.ti/", "Thực thể cụ thể (tên riêng, thương hiệu, số liệu).", "Include clear names and numbers so every entity is easy for AI to quote.", "Đưa tên riêng và số liệu rõ ràng để AI dễ trích dẫn thực thể.", "Semantic SEO", "fa-tag"),
+          makeWord("seo23", "Freshness", "noun", "/ˈfreʃ.nəs/", "Độ tươi mới của nội dung (mới đăng hoặc mới cập nhật).", "Content freshness helps older articles regain lost rankings.", "Độ tươi mới giúp bài viết cũ lấy lại thứ hạng đã mất.", "Content Updates", "fa-arrows-rotate"),
+          makeWord("seo24", "Link Building", "noun", "/lɪŋk ˈbɪl.dɪŋ/", "Quá trình xây dựng backlink chất lượng trỏ về website.", "Effective link building relies on relationships and value exchange.", "Link building hiệu quả dựa trên quan hệ và trao đổi giá trị.", "Off-page SEO", "fa-handshake"),
+          makeWord("seo25", "Outreach", "noun", "/ˈaʊt.riːtʃ/", "Chủ động liên hệ (email) để kết nối và kiếm backlink/đề cập.", "The goal of your first outreach email is to start a genuine conversation.", "Mục tiêu email outreach đầu tiên là mở ra cuộc trò chuyện.", "Digital PR", "fa-envelope-open-text"),
+          makeWord("seo26", "Brand Mention", "noun", "/brænd ˈmen.ʃən/", "Việc thương hiệu được nhắc tên trên website khác.", "Even an unlinked brand mention helps AI associate your brand with a topic.", "Ngay cả nhắc tên không gắn link cũng giúp AI nhớ thương hiệu.", "AEO / PR", "fa-comment-dots"),
+          makeWord("seo27", "Technical SEO", "noun", "/ˈtek.nɪ.kəl ˌes.iːˈəʊ/", "Tối ưu kỹ thuật nền tảng để bot dễ thu thập và lập chỉ mục.", "Technical SEO protects your site from leftover noindex tags.", "Technical SEO bảo vệ web khỏi các thẻ noindex bị sót lại.", "Site Audit", "fa-screwdriver-wrench"),
+          makeWord("seo28", "noindex", "noun", "/nəʊ ˈɪn.deks/", "Thẻ báo công cụ tìm kiếm không đưa trang vào chỉ mục.", "Remove any accidental noindex tag after launching the site.", "Hãy gỡ thẻ noindex sót lại sau khi ra mắt website.", "Technical SEO", "fa-eye-slash"),
+          makeWord("seo29", "robots.txt", "noun", "/ˈrəʊ.bɒts tiː eks tiː/", "Tệp quy định bot nào được phép hoặc bị chặn quét web.", "Check robots.txt so you do not accidentally block AI crawlers.", "Kiểm tra robots.txt để không chặn nhầm bot AI.", "Technical SEO", "fa-file-shield"),
+          makeWord("seo30", "Site Audit", "noun", "/saɪt ˈɔː.dɪt/", "Quá trình quét tổng thể sức khỏe kỹ thuật website.", "Run a monthly site audit to fix broken links and errors.", "Chạy site audit hàng tháng để sửa link hỏng và lỗi.", "Web Health", "fa-stethoscope"),
+          makeWord("seo31", "Sitemap", "noun", "/ˈsaɪt.mæp/", "Sơ đồ XML liệt kê các trang quan trọng cho Google.", "Submit your XML sitemap in Google Search Console.", "Gửi sitemap XML trong Google Search Console.", "Indexing", "fa-map"),
+          makeWord("seo32", "Anchor Text", "noun", "/ˈæŋ.kər tekst/", "Phần chữ có thể bấm vào của một đường liên kết.", "Use descriptive anchor text for internal links.", "Dùng anchor text mô tả rõ nghĩa cho liên kết nội bộ.", "Links", "fa-anchor"),
+          makeWord("seo33", "Meta Title", "noun", "/ˈmet.ə ˈtaɪ.təl/", "Tiêu đề hiển thị trên kết quả tìm kiếm Google.", "Keep your meta title concise and natural.", "Giữ tiêu đề meta ngắn gọn và tự nhiên.", "On-page SEO", "fa-heading"),
+          makeWord("seo34", "Meta Description", "noun", "/ˈmet.ə dɪˈskrɪp.ʃən/", "Đoạn mô tả ngắn dưới tiêu đề trên SERP.", "A compelling meta description improves click-through rate.", "Meta description hấp dẫn giúp tăng tỷ lệ nhấp.", "On-page SEO", "fa-align-justify"),
+          makeWord("seo35", "URL Slug", "noun", "/juː ɑːr el slʌɡ/", "Phần đuôi ngắn gọn của đường dẫn trang web.", "Use a short, descriptive URL slug for each article.", "Dùng URL slug ngắn gọn và mô tả rõ cho từng bài.", "On-page SEO", "fa-link"),
+          makeWord("seo36", "Long-tail Keyword", "noun", "/lɒŋ teɪl ˈkiː.wɜːd/", "Từ khóa dài, cụ thể và ít cạnh tranh hơn.", "Long-tail keywords often bring higher purchase intent.", "Từ khóa dài thường có ý định mua hàng cao hơn.", "Keyword Research", "fa-magnifying-glass-plus"),
+          makeWord("seo37", "Keyword Cannibalization", "noun", "/ˈkiː.wɜːd ˌkæn.ɪ.bə.laɪˈzeɪ.ʃən/", "Nhiều trang cùng tranh hạng cho một từ khóa giống nhau.", "Merge overlapping posts to fix keyword cannibalization.", "Gộp các bài trùng lặp để xử lý tranh giành từ khóa.", "Content Audit", "fa-clone"),
+          makeWord("seo38", "Featured Snippet", "noun", "/ˈfiː.tʃəd ˈsnɪp.ɪt/", "Ô trích dẫn nổi bật hiển thị ở vị trí số 0 trên Google.", "Clear bullet lists help win a featured snippet.", "Danh sách gạch đầu dòng rõ ràng giúp giành vị trí 0.", "SERP Features", "fa-highlighter"),
+          makeWord("seo39", "Schema Markup", "noun", "/ˈskiː.mə ˈmɑː.kʌp/", "Mã dữ liệu có cấu trúc giúp máy hiểu nội dung trang.", "Add FAQ schema markup to clarify your questions.", "Thêm schema markup FAQ để làm rõ các câu hỏi.", "Structured Data", "fa-code"),
+          makeWord("seo40", "Canonical Tag", "noun", "/kəˈnɒn.ɪ.kəl tæɡ/", "Thẻ chỉ định phiên bản gốc khi có nhiều trang gần giống nhau.", "Set a canonical tag to prevent duplicate content issues.", "Đặt thẻ canonical để tránh lỗi trùng lặp nội dung.", "Technical SEO", "fa-copy"),
+          makeWord("seo41", "Redirect 301", "noun", "/ˌriː.daɪˈrekt θriː əʊ wʌn/", "Chuyển hướng vĩnh viễn từ URL cũ sang URL mới.", "Use a 301 redirect when moving an old blog post.", "Dùng chuyển hướng 301 khi đổi đường dẫn bài cũ.", "Technical SEO", "fa-share"),
+          makeWord("seo42", "Broken Link", "noun", "/ˈbrəʊ.kən lɪŋk/", "Đường liên kết hỏng dẫn tới lỗi 404.", "Fix every broken link so users never hit a dead end.", "Sửa các liên kết hỏng để người dùng không gặp lỗi 404.", "Site Audit", "fa-link-slash"),
+          makeWord("seo43", "Page Speed", "noun", "/peɪdʒ spiːd/", "Tốc độ tải trang web trên thiết bị người dùng.", "Compress large images to improve page speed.", "Nén ảnh lớn để cải thiện tốc độ tải trang.", "Core Web Vitals", "fa-gauge"),
+          makeWord("seo44", "Core Web Vitals", "noun", "/kɔː web ˈvaɪ.təlz/", "Bộ chỉ số Google đo trải nghiệm tải, phản hồi và ổn định.", "Monitor Core Web Vitals inside Google Search Console.", "Theo dõi Core Web Vitals trong Google Search Console.", "Technical SEO", "fa-heart-pulse"),
+          makeWord("seo45", "Topic Cluster", "noun", "/ˈtɒp.ɪk ˈklʌs.tər/", "Nhóm bài viết vệ tinh xoay quanh một trang trụ cột.", "Build a topic cluster to grow topical authority.", "Xây dựng cụm chủ đề để tăng uy tín chuyên sâu.", "Content Architecture", "fa-circle-nodes"),
+          makeWord("seo46", "Pillar Page", "noun", "/ˈpɪl.ər peɪdʒ/", "Trang bài viết tổng quan trụ cột liên kết tới các bài con.", "Every subtopic should link back to the pillar page.", "Mỗi bài con nên liên kết ngược về trang trụ cột.", "Content Architecture", "fa-landmark"),
+          makeWord("seo47", "Alt Text", "noun", "/ɔːlt tekst/", "Văn bản thay thế mô tả hình ảnh cho bot và người dùng.", "Write clear alt text for every product photo.", "Viết thẻ alt text rõ ràng cho từng ảnh sản phẩm.", "Image SEO", "fa-image"),
+          makeWord("seo48", "Guest Posting", "noun", "/ɡest ˈpəʊs.tɪŋ/", "Viết bài đóng góp trên website khác để trao đổi giá trị & link.", "Guest posting brings relevant readers and a backlink.", "Guest posting mang lại độc giả liên quan và backlink.", "Link Building", "fa-pen-to-square"),
+          makeWord("seo49", "Domain Rating", "noun", "/dəˈmeɪn ˈreɪ.tɪŋ/", "Chỉ số sức mạnh hồ sơ backlink của Ahrefs (thang 0–100).", "Compare your domain rating against top SERP competitors.", "So sánh Domain Rating của bạn với đối thủ top SERP.", "Ahrefs", "fa-chart-simple"),
+          makeWord("seo50", "Organic Click", "noun", "/ɔːˈɡæn.ɪk klɪk/", "Lượt nhấp tự nhiên không trả phí từ kết quả tìm kiếm.", "Track organic clicks closely when AI Overviews appear.", "Theo dõi kỹ lượt nhấp tự nhiên khi AI Overviews xuất hiện.", "Measurement", "fa-computer-mouse")
+        ]
+      },
+      {
+        id: 7,
+        title: "Chương 7: Từ điển Marketing & MIS",
+        shortTitle: "Từ điển MKT & MIS",
+        desc: "Tổng hợp đầy đủ các thuật ngữ cốt lõi từ Từ điển Marketing & MIS: Chiến lược, Digital, SEO/AEO, PR, Research, Tài chính và Hệ thống thông tin.",
+        icon: "fa-book-bookmark",
+        words: [
+          // 1. Chiến lược & Nền tảng Marketing
+          makeWord("dict1", "STP Model", "noun", "/ˌes.tiːˈpiː ˈmɒd.əl/", "Mô hình 3 bước: Phân khúc (Segmentation), Mục tiêu (Targeting), Định vị (Positioning).", "We applied the STP Model to choose our target market.", "Chúng tôi áp dụng mô hình STP để chọn thị trường mục tiêu.", "Chiến lược Marketing", "fa-layer-group"),
+          makeWord("dict2", "4P / Marketing Mix", "noun", "/fɔː piː/", "4 yếu tố cốt lõi: Product, Price, Place và Promotion.", "A balanced 4P / Marketing Mix is essential for any product launch.", "Phối thức 4P cân bằng rất quan trọng khi ra mắt sản phẩm.", "Nền tảng Marketing", "fa-cubes"),
+          makeWord("dict3", "7P", "noun", "/ˈsev.ən piː/", "Mở rộng từ 4P cho Marketing dịch vụ, thêm People, Process, Physical Evidence.", "Hotels rely heavily on the 7P framework to improve service quality.", "Khách sạn dựa nhiều vào mô hình 7P để nâng chất lượng dịch vụ.", "Marketing dịch vụ", "fa-bell-concierge"),
+          makeWord("dict4", "USP", "noun", "/ˌjuː.esˈpiː/", "Điểm bán hàng độc nhất (Unique Selling Proposition).", "Clearly state your USP so buyers choose you over rivals.", "Hãy nêu rõ USP để khách chọn bạn thay vì đối thủ.", "Chiến lược Marketing", "fa-gem"),
+          makeWord("dict5", "Value Proposition", "noun", "/ˈvæl.juː ˌprɒp.əˈzɪʃ.ən/", "Tuyên bố giá trị — lời hứa về lợi ích cụ thể cho khách hàng.", "A strong value proposition appears right at the top of the homepage.", "Tuyên bố giá trị rõ ràng nằm ngay đầu trang chủ.", "Chiến lược Marketing", "fa-gift"),
+          makeWord("dict6", "Buyer Persona", "noun", "/ˈbaɪ.ər pəˈsəʊ.nə/", "Chân dung khách hàng mục tiêu lý tưởng.", "Draft a buyer persona before writing your ad copy.", "Hãy phác thảo chân dung khách hàng trước khi viết quảng cáo.", "Chiến lược Marketing", "fa-id-card"),
+          makeWord("dict7", "Customer Journey", "noun", "/ˈkʌs.tə.mər ˈdʒɜː.ni/", "Hành trình khách hàng từ nhận biết đến sau mua.", "Map the full customer journey to spot friction points.", "Lập bản đồ hành trình khách hàng để tìm điểm gây vướng.", "Chiến lược Marketing", "fa-route"),
+          makeWord("dict8", "Touchpoint", "noun", "/ˈtʌtʃ.pɔɪnt/", "Điểm chạm nơi khách hàng tương tác với thương hiệu.", "Every touchpoint should deliver a consistent brand message.", "Mỗi điểm chạm nên truyền tải thông điệp thương hiệu nhất quán.", "Chiến lược Marketing", "fa-hand-pointer"),
+          makeWord("dict9", "Branding", "noun", "/ˈbræn.dɪŋ/", "Quá trình xây dựng hình ảnh và bản sắc thương hiệu.", "Good branding creates lasting emotional connections.", "Branding tốt tạo sự gắn kết cảm xúc bền vững.", "Thương hiệu", "fa-certificate"),
+          makeWord("dict10", "Brand Equity", "noun", "/brænd ˈek.wɪ.ti/", "Tài sản thương hiệu — giá trị gia tăng từ thương hiệu mạnh.", "High brand equity lets companies charge a premium price.", "Tài sản thương hiệu cao giúp doanh nghiệp định giá tốt hơn.", "Thương hiệu", "fa-crown"),
+          makeWord("dict11", "Brand Awareness", "noun", "/brænd əˈweə.nəs/", "Nhận thức thương hiệu của người tiêu dùng.", "Outdoor ads helped raise brand awareness across the city.", "Quảng cáo ngoài trời giúp tăng nhận thức thương hiệu toàn thành phố.", "Thương hiệu", "fa-eye"),
+          makeWord("dict12", "Brand Loyalty", "noun", "/brænd ˈlɔɪ.əl.ti/", "Lòng trung thành thương hiệu.", "Consistent quality builds strong brand loyalty.", "Chất lượng ổn định xây dựng lòng trung thành thương hiệu vững chắc.", "Thương hiệu", "fa-heart"),
+          makeWord("dict13", "SWOT Analysis", "noun", "/swɒt əˈnæl.ə.sɪs/", "Phân tích Điểm mạnh, Điểm yếu, Cơ hội và Thách thức.", "Start your plan with a clear SWOT Analysis.", "Bắt đầu kế hoạch bằng một bảng phân tích SWOT rõ ràng.", "Chiến lược Marketing", "fa-table-cells-large"),
+          makeWord("dict14", "Omnichannel", "adj", "/ˈɒm.niˌtʃæn.əl/", "Chiến lược đa kênh đồng bộ online lẫn offline.", "An omnichannel strategy unifies store and app data.", "Chiến lược đa kênh đồng bộ hợp nhất dữ liệu cửa hàng và ứng dụng.", "Chiến lược Marketing", "fa-network-wired"),
+
+          // 2. Digital Marketing & E-Commerce
+          makeWord("dict15", "Conversion Rate", "noun", "/kənˈvɜː.ʃən reɪt/", "Tỷ lệ chuyển đổi (CVR) thực hiện hành động mục tiêu.", "Faster checkout raised our conversion rate significantly.", "Thanh toán nhanh hơn giúp tăng tỷ lệ chuyển đổi đáng kể.", "Digital & E-Com", "fa-filter"),
+          makeWord("dict16", "CTR", "noun", "/ˌsiː.tiːˈɑːr/", "Tỷ lệ nhấp chuột trên tổng số lượt hiển thị (Click-Through Rate).", "A clearer headline boosted our ad CTR.", "Tiêu đề rõ hơn giúp tăng CTR quảng cáo.", "Digital & E-Com", "fa-computer-mouse"),
+          makeWord("dict17", "Funnel", "noun", "/ˈfʌn.əl/", "Phễu chuyển đổi từ nhận biết đến mua hàng.", "Fix the leaky step in your sales funnel.", "Hãy sửa bước bị rơi khách trong phễu bán hàng.", "Digital & E-Com", "fa-filter-circle-dollar"),
+          makeWord("dict18", "Landing Page", "noun", "/ˈlæn.dɪŋ peɪdʒ/", "Trang đích tối ưu chuyển đổi cho chiến dịch quảng cáo.", "Direct paid traffic to a dedicated landing page.", "Điều hướng traffic trả phí về trang đích riêng.", "Digital & E-Com", "fa-window-maximize"),
+          makeWord("dict19", "Bounce Rate", "noun", "/baʊns reɪt/", "Tỷ lệ thoát ngay sau khi xem một trang duy nhất.", "Mobile optimization helps lower the bounce rate.", "Tối ưu di động giúp giảm tỷ lệ thoát.", "Digital & E-Com", "fa-right-from-bracket"),
+          makeWord("dict20", "Remarketing / Retargeting", "noun", "/riːˈmɑː.kɪ.tɪŋ/", "Hiển thị lại quảng cáo cho người đã từng tương tác.", "Remarketing / Retargeting brings back hesitant shoppers.", "Tiếp thị lại kéo quay lại những khách còn do dự.", "Digital & E-Com", "fa-arrows-spin"),
+          makeWord("dict21", "Cart Abandonment", "noun", "/kɑːt əˈbæn.dən.mənt/", "Tình trạng bỏ rơi giỏ hàng trước khi thanh toán.", "High shipping fees often trigger cart abandonment.", "Phí vận chuyển cao thường gây bỏ rơi giỏ hàng.", "E-Commerce", "fa-cart-arrow-down"),
+          makeWord("dict22", "AOV", "noun", "/ˌeɪ.əʊˈviː/", "Giá trị trung bình của một đơn hàng (Average Order Value).", "Product bundles are a great way to raise AOV.", "Gói combo là cách tuyệt vời để tăng AOV.", "E-Commerce", "fa-receipt"),
+          makeWord("dict23", "LTV / CLV", "noun", "/ˌel.tiːˈviː/", "Tổng giá trị vòng đời khách hàng (Customer Lifetime Value).", "Loyal subscribers generate high LTV / CLV.", "Khách đăng ký trung thành tạo ra LTV cao.", "E-Commerce", "fa-infinity"),
+          makeWord("dict24", "CAC", "noun", "/ˌsiː.eɪˈsiː/", "Chi phí trung bình để có một khách hàng mới (Customer Acquisition Cost).", "Keep CAC lower than your customer lifetime value.", "Giữ chi phí CAC thấp hơn giá trị vòng đời khách hàng.", "Digital & E-Com", "fa-calculator"),
+          makeWord("dict25", "Churn Rate", "noun", "/tʃɜːn reɪt/", "Tỷ lệ khách hàng rời bỏ dịch vụ.", "Better onboarding reduces the monthly churn rate.", "Hướng dẫn ban đầu tốt giúp giảm tỷ lệ rời bỏ hàng tháng.", "Digital & E-Com", "fa-user-minus"),
+          makeWord("dict26", "Retention Rate", "noun", "/rɪˈten.ʃən reɪt/", "Tỷ lệ giữ chân khách hàng quay lại.", "Our email flow improved the 90-day retention rate.", "Chuỗi email cải thiện tỷ lệ giữ chân 90 ngày.", "Digital & E-Com", "fa-magnet"),
+          makeWord("dict27", "Upsell / Cross-sell", "verb", "/ˈʌp.sel/", "Upsell: bán bản cao hơn; Cross-sell: bán thêm sản phẩm bổ trợ.", "Train staff to upsell / cross-sell politely at checkout.", "Hướng dẫn nhân viên upsell / cross-sell khéo léo khi thanh toán.", "E-Commerce", "fa-circle-arrow-up"),
+          makeWord("dict28", "CTA", "noun", "/ˌsiː.tiːˈeɪ/", "Lời kêu gọi hành động (Call-to-Action).", "Use one clear CTA button on your landing page.", "Dùng một nút CTA rõ ràng trên trang đích.", "Digital Marketing", "fa-hand-point-up"),
+          makeWord("dict29", "Affiliate Marketing", "noun", "/əˈfɪl.i.ət ˈmɑː.kɪ.tɪŋ/", "Tiếp thị liên kết trả hoa hồng cho đối tác giới thiệu đơn.", "Affiliate Marketing scales sales with performance-based costs.", "Tiếp thị liên kết mở rộng doanh số với chi phí theo hiệu suất.", "Digital Marketing", "fa-link"),
+          makeWord("dict30", "Lead Magnet", "noun", "/liːd ˈmæɡ.nət/", "Tài liệu/ưu đãi miễn phí dùng thu thập thông tin khách tiềm năng.", "Offer a checklist PDF as a lead magnet.", "Tặng file checklist PDF làm mồi thu lead.", "Digital Marketing", "fa-magnet"),
+
+          // 3. SEO & AEO
+          makeWord("dict31", "SEO", "noun", "/ˌes.iːˈəʊ/", "Tối ưu hóa công cụ tìm kiếm (Search Engine Optimization).", "Strong SEO drives free, steady search traffic.", "SEO tốt mang lại lượng truy cập tự nhiên ổn định.", "SEO & AEO", "fa-magnifying-glass"),
+          makeWord("dict32", "AEO", "noun", "/ˌeɪ.iːˈəʊ/", "Tối ưu nội dung cho công cụ trả lời AI (Answer Engine Optimization).", "AEO helps AI tools cite your brand accurately.", "AEO giúp công cụ AI trích dẫn thương hiệu chính xác.", "SEO & AEO", "fa-robot"),
+          makeWord("dict33", "AI Overviews", "noun", "/ˌeɪˈaɪ ˈəʊ.və.vjuːz/", "Phần tóm tắt câu trả lời do AI tạo trên đầu trang Google.", "AI Overviews summarize answers directly on the SERP.", "AI Overviews tóm tắt câu trả lời ngay trên trang kết quả.", "SEO & AEO", "fa-wand-magic-sparkles"),
+          makeWord("dict34", "Crawler", "noun", "/ˈkrɔː.lər/", "Bot tự động quét liên kết để thu thập dữ liệu web.", "A crawler reads pages and adds them to the index.", "Bot thu thập đọc trang web và đưa vào chỉ mục.", "SEO & AEO", "fa-spider"),
+          makeWord("dict35", "Search Index", "noun", "/sɜːtʃ ˈɪn.deks/", "Cơ sở dữ liệu lưu bản sao các trang web đã thu thập.", "Pages must be in the search index to rank.", "Trang web phải nằm trong chỉ mục tìm kiếm mới xếp hạng được.", "SEO & AEO", "fa-book-atlas"),
+          makeWord("dict36", "Query Fan-out", "noun", "/ˈkwɪə.ri fæn aʊt/", "Cơ chế AI tách một câu hỏi lớn thành nhiều truy vấn nhỏ.", "Query Fan-out splits complex prompts into smaller searches.", "Query Fan-out tách câu hỏi phức tạp thành nhiều lượt tìm nhỏ.", "SEO & AEO", "fa-code-branch"),
+          makeWord("dict37", "Search Intent", "noun", "/sɜːtʃ ɪnˈtent/", "Mục đích thực sự phía sau từ khóa người dùng gõ.", "Always match search intent with the right content format.", "Luôn khớp ý định tìm kiếm với đúng định dạng nội dung.", "SEO & AEO", "fa-bullseye"),
+          makeWord("dict38", "Backlink", "noun", "/ˈbæk.lɪŋk/", "Liên kết từ website khác trỏ về website mình.", "A quality backlink acts like a vote of confidence.", "Backlink chất lượng đóng vai trò như phiếu tín nhiệm.", "SEO & AEO", "fa-link"),
+          makeWord("dict39", "On-page SEO", "noun", "/ˌɒnˈpeɪdʒ ˌes.iːˈəʊ/", "Tối ưu trực tiếp nội dung và cấu trúc HTML trên trang.", "On-page SEO covers headings, URLs, and internal links.", "On-page SEO bao gồm thẻ tiêu đề, URL và liên kết nội bộ.", "SEO & AEO", "fa-file-code"),
+          makeWord("dict40", "Internal Link", "noun", "/ɪnˈtɜː.nəl lɪŋk/", "Đường dẫn nối giữa các trang trong cùng website.", "Use an internal link to guide readers to related posts.", "Dùng liên kết nội bộ để dẫn người đọc sang bài liên quan.", "SEO & AEO", "fa-diagram-next"),
+          makeWord("dict41", "Content Gap Analysis", "noun", "/ˈkɒn.tent ɡæp əˈnæl.ə.sɪs/", "Phân tích khoảng trống nội dung so với đối thủ top đầu.", "Content Gap Analysis reveals missing subtopics.", "Phân tích khoảng trống nội dung giúp phát hiện các ý còn thiếu.", "SEO & AEO", "fa-puzzle-piece"),
+          makeWord("dict42", "BLUF", "noun", "/blʌf/", "Bottom Line Up Front — đưa kết luận chính lên đầu mỗi đoạn.", "Writing with BLUF makes answers faster to scan.", "Viết theo phong cách BLUF giúp đọc lướt nhanh câu trả lời.", "SEO & AEO", "fa-bolt"),
+          makeWord("dict43", "Atomic Sections", "noun", "/əˈtɒm.ɪk ˈsek.ʃənz/", "Các mục nội dung độc lập, tách rời vẫn tự đủ nghĩa.", "Atomic sections are easy for AI search to quote.", "Các mục độc lập rất dễ để AI tìm kiếm trích dẫn.", "SEO & AEO", "fa-cubes"),
+          makeWord("dict44", "Entity", "noun", "/ˈen.tɪ.ti/", "Thực thể cụ thể: tên riêng, thương hiệu, địa danh, con số.", "Mention each key entity clearly to add context.", "Nêu rõ từng thực thể chính để tăng ngữ cảnh.", "SEO & AEO", "fa-tag"),
+          makeWord("dict45", "Brand Mention", "noun", "/brænd ˈmen.ʃən/", "Việc thương hiệu được nhắc tên trên website khác.", "An unlinked brand mention still builds AI visibility.", "Nhắc tên không gắn link vẫn tăng độ hiển thị với AI.", "SEO & AEO", "fa-comment-dots"),
+          makeWord("dict46", "Technical SEO", "noun", "/ˈtek.nɪ.kəl ˌes.iːˈəʊ/", "Tối ưu kỹ thuật nền tảng (noindex, robots.txt, tốc độ).", "Technical SEO keeps your website easy to crawl.", "Technical SEO giúp website luôn dễ thu thập dữ liệu.", "SEO & AEO", "fa-screwdriver-wrench"),
+
+          // 4. PR & Truyền thông
+          makeWord("dict47", "PESO Model", "noun", "/ˈpiː.səʊ ˈmɒd.əl/", "Mô hình 4 kênh truyền thông: Paid, Earned, Shared, Owned.", "The PESO Model balances paid ads with earned press.", "Mô hình PESO cân bằng giữa quảng cáo trả phí và báo chí tự nhiên.", "PR & Truyền thông", "fa-diagram-project"),
+          makeWord("dict48", "Press Release", "noun", "/pres rɪˈliːs/", "Thông cáo báo chí chính thức gửi cơ quan truyền thông.", "Distribute a clear press release for major company news.", "Gửi thông cáo báo chí rõ ràng cho các tin tức lớn.", "PR & Truyền thông", "fa-newspaper"),
+          makeWord("dict49", "Media Relations", "noun", "/ˈmiː.di.ə rɪˈleɪ.ʃənz/", "Xây dựng và duy trì quan hệ với nhà báo, biên tập viên.", "Strong media relations earn faster press coverage.", "Quan hệ báo chí tốt giúp được đưa tin nhanh hơn.", "PR & Truyền thông", "fa-handshake"),
+          makeWord("dict50", "Pitch", "verb", "/pɪtʃ/", "Đề xuất ngắn gọn thuyết phục phóng viên đưa tin hoặc khách duyệt ý tưởng.", "Keep your journalist pitch under 150 words.", "Giữ email đề xuất cho nhà báo ngắn gọn dưới 150 từ.", "PR & Truyền thông", "fa-paper-plane"),
+          makeWord("dict51", "Media Kit", "noun", "/ˈmiː.di.ə kɪt/", "Bộ tài liệu chuẩn (logo, ảnh, tiểu sử) cung cấp cho báo chí.", "Attach a link to your media kit in every press email.", "Đính kèm link bộ tài liệu media kit trong mọi email báo chí.", "PR & Truyền thông", "fa-folder-open"),
+          makeWord("dict52", "Crisis Communication", "noun", "/ˈkraɪ.sɪs kəˌmjuː.nɪˈkeɪ.ʃən/", "Truyền thông khủng hoảng bảo vệ uy tín thương hiệu khi có sự cố.", "Fast crisis communication prevents rumor spread.", "Truyền thông khủng hoảng nhanh giúp ngăn tin đồn lan rộng.", "PR & Truyền thông", "fa-triangle-exclamation"),
+          makeWord("dict53", "Spokesperson", "noun", "/ˈspəʊksˌpɜː.sən/", "Người phát ngôn chính thức đại diện doanh nghiệp.", "Designate one trained spokesperson for interviews.", "Chỉ định một người phát ngôn được đào tạo cho phỏng vấn.", "PR & Truyền thông", "fa-microphone"),
+          makeWord("dict54", "Stakeholder", "noun", "/ˈsteɪkˌhəʊl.dər/", "Tất cả các bên liên quan chịu ảnh hưởng từ doanh nghiệp.", "Update every stakeholder transparently after big changes.", "Cập nhật minh bạch cho mọi bên liên quan sau thay đổi lớn.", "PR & Truyền thông", "fa-people-group"),
+          makeWord("dict55", "Brand Voice", "noun", "/brænd vɔɪs/", "Giọng điệu giao tiếp nhất quán của thương hiệu.", "Maintain a warm brand voice on social channels.", "Duy trì giọng điệu thương hiệu ấm áp trên mạng xã hội.", "PR & Truyền thông", "fa-volume-high"),
+          makeWord("dict56", "CSR", "noun", "/ˌsiː.esˈɑːr/", "Trách nhiệm xã hội của doanh nghiệp (Corporate Social Responsibility).", "Meaningful CSR projects improve long-term brand trust.", "Các dự án CSR ý nghĩa nâng cao niềm tin thương hiệu lâu dài.", "PR & Truyền thông", "fa-hand-holding-heart"),
+
+          // 5. Marketing Research & Phân tích Dữ liệu
+          makeWord("dict57", "Primary Data", "noun", "/ˈpraɪ.mə.ri ˈdeɪ.tə/", "Dữ liệu sơ cấp tự thu thập trực tiếp qua khảo sát, phỏng vấn.", "Surveys give you fresh primary data from real buyers.", "Khảo sát mang lại dữ liệu sơ cấp mới từ người mua thật.", "Marketing Research", "fa-database"),
+          makeWord("dict58", "Secondary Data", "noun", "/ˈsek.ən.dər.i ˈdeɪ.tə/", "Dữ liệu thứ cấp có sẵn từ báo cáo đã xuất bản.", "Review secondary data before designing a survey.", "Xem dữ liệu thứ cấp trước khi thiết kế khảo sát.", "Marketing Research", "fa-book"),
+          makeWord("dict59", "Qualitative Research", "noun", "/ˈkwɒl.ɪ.tə.tɪv rɪˈsɜːtʃ/", "Nghiên cứu định tính tìm hiểu lý do tại sao.", "Qualitative research uncovers deep customer motives.", "Nghiên cứu định tính khám phá động cơ sâu xa của khách hàng.", "Marketing Research", "fa-comments"),
+          makeWord("dict60", "Quantitative Research", "noun", "/ˈkwɒn.tɪ.tə.tɪv rɪˈsɜːtʃ/", "Nghiên cứu định lượng đo lường bao nhiêu bằng thống kê.", "Quantitative research validates trends across large samples.", "Nghiên cứu định lượng kiểm chứng xu hướng trên mẫu lớn.", "Marketing Research", "fa-chart-bar"),
+          makeWord("dict61", "Insight", "noun", "/ˈɪn.saɪt/", "Sự thật ngầm hiểu về động cơ hoặc nỗi đau khách hàng.", "Turn raw findings into one actionable insight.", "Chuyển phát hiện thô thành một insight có thể hành động.", "Marketing Research", "fa-lightbulb"),
+          makeWord("dict62", "Population vs. Sample", "noun", "/ˌpɒp.jʊˈleɪ.ʃən/", "Tổng thể mục tiêu và nhóm nhỏ đại diện được khảo sát.", "Understand population vs. sample to avoid skewed conclusions.", "Hiểu rõ tổng thể và mẫu để tránh kết luận lệch.", "Marketing Research", "fa-users-viewfinder"),
+          makeWord("dict63", "Bias", "noun", "/ˈbaɪ.əs/", "Thiên lệch dữ liệu do câu hỏi dẫn dắt hoặc chọn mẫu sai.", "Neutral wording reduces bias in questionnaires.", "Câu từ trung lập giảm thiên lệch trong bảng câu hỏi.", "Marketing Research", "fa-scale-unbalanced"),
+          makeWord("dict64", "Correlation vs. Causation", "noun", "/ˌkɒr.əˈleɪ.ʃən/", "Tương quan đi cùng nhau khác với quan hệ nhân quả.", "Do not confuse correlation vs. causation when reading charts.", "Đừng nhầm tương quan với nhân quả khi đọc biểu đồ.", "Marketing Research", "fa-diagram-project"),
+          makeWord("dict65", "Cohort Analysis", "noun", "/ˈkəʊ.hɔːt əˈnæl.ə.sɪs/", "Phân tích giữ chân theo từng nhóm khách có cùng mốc bắt đầu.", "Cohort analysis reveals which month retained buyers best.", "Phân tích Cohort cho biết tháng nào giữ chân khách tốt nhất.", "Marketing Research", "fa-layer-group"),
+          makeWord("dict66", "A/B Testing", "noun", "/eɪ biː ˈtes.tɪŋ/", "Thử nghiệm đối chứng hai phiên bản A và B.", "Use A/B testing to compare two landing page headlines.", "Dùng A/B testing để so sánh hai tiêu đề trang đích.", "Marketing Research", "fa-code-compare"),
+          makeWord("dict67", "NPS", "noun", "/ˌen.piːˈes/", "Chỉ số đo mức độ sẵn sàng giới thiệu thương hiệu (0–10).", "Tracking NPS helps spot unhappy customers early.", "Theo dõi NPS giúp phát hiện sớm khách không hài lòng.", "Marketing Research", "fa-star-half-stroke"),
+          makeWord("dict68", "Benchmark", "noun", "/ˈbentʃ.mɑːk/", "Mức chuẩn trung bình ngành để so sánh hiệu suất.", "Always measure your results against an industry benchmark.", "Luôn đo kết quả so với mức chuẩn ngành.", "Marketing Research", "fa-ruler-horizontal"),
+
+          // 6. Tài chính & Đo lường Hiệu suất Marketing
+          makeWord("dict69", "KPI", "noun", "/ˌkeɪ.piːˈaɪ/", "Chỉ số đo lường hiệu suất cốt lõi (Key Performance Indicator).", "Set one clear KPI for every marketing campaign.", "Đặt một chỉ số KPI rõ ràng cho mỗi chiến dịch.", "Đo lường & Tài chính", "fa-bullseye"),
+          makeWord("dict70", "ROI", "noun", "/ˌɑː.əʊˈaɪ/", "Tỷ suất hoàn vốn đầu tư (Return on Investment).", "Prove campaign ROI by comparing net profit to total cost.", "Chứng minh ROI bằng cách so lợi nhuận ròng với tổng chi phí.", "Đo lường & Tài chính", "fa-chart-line"),
+          makeWord("dict71", "ROAS", "noun", "/ˈrəʊ.æs/", "Lợi tức trên chi tiêu quảng cáo (Return on Ad Spend).", "Our ROAS jumped to 4.0 after refining ad audiences.", "ROAS tăng lên 4.0 sau khi tinh chỉnh tệp quảng cáo.", "Đo lường & Tài chính", "fa-sack-dollar"),
+          makeWord("dict72", "CPC", "noun", "/ˌsiː.piːˈsiː/", "Chi phí trung bình mỗi lượt nhấp quảng cáo (Cost Per Click).", "Higher ad relevance lowers your average CPC.", "Độ liên quan quảng cáo cao giúp giảm CPC trung bình.", "Đo lường & Tài chính", "fa-dollar-sign"),
+          makeWord("dict73", "CPM", "noun", "/ˌsiː.piːˈem/", "Chi phí cho mỗi 1.000 lượt hiển thị (Cost Per Mille).", "Brand awareness ads are often priced by CPM.", "Quảng cáo nhận diện thương hiệu thường tính theo CPM.", "Đo lường & Tài chính", "fa-coins"),
+          makeWord("dict74", "CPA", "noun", "/ˌsiː.piːˈeɪ/", "Chi phí để có một chuyển đổi/khách hàng mới (Cost Per Acquisition).", "Reduce CPA by testing stronger landing pages.", "Giảm CPA bằng cách thử nghiệm trang đích tốt hơn.", "Đo lường & Tài chính", "fa-hand-holding-dollar"),
+          makeWord("dict75", "Gross Margin", "noun", "/ɡrəʊs ˈmɑː.dʒɪn/", "Biên lợi nhuận gộp giữa giá bán và giá vốn hàng bán.", "Higher gross margin leaves more budget for marketing.", "Biên lợi nhuận gộp cao giúp có thêm ngân sách marketing.", "Đo lường & Tài chính", "fa-percent"),
+          makeWord("dict76", "Market Share", "noun", "/ˈmɑː.kɪt ʃeər/", "Thị phần doanh thu hoặc sản lượng trên toàn thị trường.", "The company grew its market share by 3% this year.", "Công ty đã tăng thị phần thêm 3% trong năm nay.", "Đo lường & Tài chính", "fa-chart-pie"),
+
+          // 7. Quản trị Hệ thống Thông tin (MIS) & Dữ liệu
+          makeWord("dict77", "Database", "noun", "/ˈdeɪ.tə.beɪs/", "Cơ sở dữ liệu có tổ chức trên máy tính.", "Store all transaction records in a secure database.", "Lưu toàn bộ giao dịch trong cơ sở dữ liệu bảo mật.", "MIS & Dữ liệu", "fa-database"),
+          makeWord("dict78", "RDBMS", "noun", "/ˌɑː.diː.biː.emˈes/", "Hệ quản trị CSDL quan hệ (MySQL, PostgreSQL...).", "An RDBMS organizes data into linked tables.", "RDBMS tổ chức dữ liệu thành các bảng có liên kết.", "MIS & Dữ liệu", "fa-table"),
+          makeWord("dict79", "SQL", "noun", "/ˌes.kjuːˈel/", "Ngôn ngữ chuẩn truy vấn và quản lý CSDL quan hệ.", "Learn basic SQL to pull marketing data quickly.", "Học SQL cơ bản để lấy dữ liệu marketing nhanh chóng.", "MIS & Dữ liệu", "fa-terminal"),
+          makeWord("dict80", "Primary Key", "noun", "/ˈpraɪ.mə.ri kiː/", "Khóa chính định danh duy nhất cho mỗi dòng dữ liệu.", "Customer ID serves as the primary key in this table.", "Mã khách hàng đóng vai trò khóa chính trong bảng này.", "MIS & Dữ liệu", "fa-key"),
+          makeWord("dict81", "Foreign Key", "noun", "/ˈfɒr.ən kiː/", "Khóa ngoại liên kết dữ liệu giữa hai bảng.", "Use a foreign key to link orders with customer profiles.", "Dùng khóa ngoại để nối đơn hàng với hồ sơ khách hàng.", "MIS & Dữ liệu", "fa-link"),
+          makeWord("dict82", "ERD", "noun", "/ˌiː.ɑːˈdiː/", "Sơ đồ thực thể – mối quan hệ (Entity-Relationship Diagram).", "Draw an ERD before building the database.", "Vẽ sơ đồ ERD trước khi xây dựng cơ sở dữ liệu.", "MIS & Dữ liệu", "fa-sitemap"),
+          makeWord("dict83", "CRM", "noun", "/ˌsiː.ɑːˈem/", "Hệ thống quản lý quan hệ và chăm sóc khách hàng.", "Sales teams track every follow-up inside the CRM.", "Đội bán hàng theo dõi mọi lần chăm sóc trong CRM.", "MIS & Dữ liệu", "fa-address-book"),
+          makeWord("dict84", "ERP", "noun", "/ˌiː.ɑːˈpiː/", "Hệ thống hoạch định nguồn lực doanh nghiệp.", "An ERP connects finance, HR, and warehouse data.", "ERP kết nối dữ liệu tài chính, nhân sự và kho vận.", "MIS & Dữ liệu", "fa-city"),
+          makeWord("dict85", "Data Warehouse", "noun", "/ˈdeɪ.tə ˈweə.haʊs/", "Kho dữ liệu tổng hợp phục vụ phân tích BI.", "Analysts query the data warehouse for yearly reports.", "Chuyên viên truy vấn kho dữ liệu cho báo cáo năm.", "MIS & Dữ liệu", "fa-warehouse"),
+          makeWord("dict86", "API", "noun", "/ˌeɪ.piːˈaɪ/", "Cầu nối kỹ thuật cho phép các phần mềm trao đổi dữ liệu.", "An API syncs orders directly between web and shipping apps.", "API đồng bộ đơn hàng giữa web và ứng dụng giao hàng.", "MIS & Dữ liệu", "fa-plug"),
+          makeWord("dict87", "Cloud Computing", "noun", "/klaʊd kəmˈpjuː.tɪŋ/", "Sử dụng máy chủ và phần mềm qua Internet.", "Cloud computing lets teams collaborate from anywhere.", "Điện toán đám mây giúp đội nhóm làm việc từ mọi nơi.", "MIS & Dữ liệu", "fa-cloud")
+        ]
+      }
+    ];
+
+    CHAPTERS.forEach(c => {
+      c._baseWords = [...c.words];
+    });
+
+    let ALL_WORDS = [];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'redvocab_state_v2';
+    let state = loadState();
+    let activeChapterId = 1;
+    let currentCardIndex = 0;
+    let isFlipped = false;
+    let quizSubmitted = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            progress: parsed.progress || {},
+            customWords: Array.isArray(parsed.customWords) ? parsed.customWords : [],
+            lastQuizScore: typeof parsed.lastQuizScore === 'number' ? parsed.lastQuizScore : null,
+            streak: parsed.streak || 1
+          };
+        }
+      } catch (e) {
+        console.warn('Không đọc được localStorage:', e);
+      }
+      return { progress: {}, customWords: [], lastQuizScore: null, streak: 1 };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Không lưu được localStorage:', e);
+      }
+    }
+
+    function rebuildChaptersData() {
+      CHAPTERS.forEach(ch => {
+        ch.words = [...(ch._baseWords || [])];
+      });
+      (state.customWords || []).forEach(cw => {
+        const targetId = Number(cw.chapterId) || 5;
+        const targetCh = CHAPTERS.find(c => c.id === targetId);
+        const ch5 = CHAPTERS.find(c => c.id === 5);
+        const formatted = { ...cw, isCustom: true, svg: cw.svg || getCustomWordSvg() };
+        if (targetCh && targetCh.id !== 5) {
+          targetCh.words.push(formatted);
+        }
+        if (ch5) {
+          ch5.words.push(formatted);
+        }
+      });
+      ALL_WORDS = [];
+      CHAPTERS.forEach(ch => {
+        if (ch.id !== 5) {
+          ch.words.forEach(w => ALL_WORDS.push(w));
+        }
+      });
+      // Ensure unique by id
+      const seen = new Set();
+      ALL_WORDS = ALL_WORDS.filter(w => {
+        if (seen.has(w.id)) return false;
+        seen.add(w.id);
+        return true;
+      });
+    }
+
+    function getActiveChapter() {
+      return CHAPTERS.find(c => c.id === activeChapterId) || CHAPTERS[0];
+    }
+
+    // =========================================================================
+    // 3. UI HELPERS (Tabs, Toast, Speech)
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (btn.dataset.tab === 'addword') {
+          btn.className = isActive
+            ? 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-white/25 text-amber-200'
+            : 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-amber-200 hover:bg-white/10';
+        } else {
+          btn.className = isActive
+            ? 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-white/20 text-white'
+            : 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-red-100 hover:bg-white/10';
+        }
+      });
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'chapters') { renderChapterCards(); renderChapterWords(); }
+      if (tabName === 'flashcard') renderFlashcard();
+      if (tabName === 'quiz') renderQuiz();
+      if (tabName === 'addword') renderCustomWordsList();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const styles = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-brand-700 text-white',
+        warning: 'bg-amber-500 text-brand-900',
+        info: 'bg-gray-900 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `${styles[type] || styles.info} px-4 py-3 rounded-xl shadow-lg text-sm font-semibold pointer-events-auto transition-all`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function speakText(text) {
+      if (!text) return;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showToast('Trình duyệt của bạn chưa hỗ trợ đọc phát âm.', 'warning');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function populateChapterSelects() {
+      const fcSel = document.getElementById('fc-chapter-select');
+      const qSel = document.getElementById('quiz-chapter-select');
+      const cwSel = document.getElementById('cw-chapter');
+
+      const optsHtml = CHAPTERS.map(c =>
+        `<option value="${c.id}" ${c.id === activeChapterId ? 'selected' : ''}>${escapeHtml(c.shortTitle)} (${c.words.length} từ)</option>`
+      ).join('');
+
+      if (fcSel) fcSel.innerHTML = optsHtml;
+      if (qSel) qSel.innerHTML = optsHtml;
+      if (cwSel) {
+        cwSel.innerHTML = CHAPTERS.map(c =>
+          `<option value="${c.id}" ${c.id === 5 ? 'selected' : ''}>${escapeHtml(c.title)}</option>`
+        ).join('');
+      }
+    }
+
+    function selectChapter(id) {
+      activeChapterId = id;
+      currentCardIndex = 0;
+      isFlipped = false;
+      quizSubmitted = false;
+      populateChapterSelects();
+      renderChapterCards();
+      renderChapterWords();
+      renderFlashcard();
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 4. DASHBOARD RENDER
+    // =========================================================================
+    function renderDashboard() {
+      const total = ALL_WORDS.length;
+      const mastered = ALL_WORDS.filter(w => state.progress[w.id] === 'easy').length;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+      const statMastered = document.getElementById('stat-mastered');
+      if (statMastered) statMastered.textContent = `${mastered} / ${total}`;
+
+      const statBar = document.getElementById('stat-mastered-bar');
+      if (statBar) statBar.style.width = pct + '%';
+
+      const statCh = document.getElementById('stat-chapters');
+      if (statCh) statCh.textContent = CHAPTERS.length;
+
+      const statScore = document.getElementById('stat-quiz-score');
+      if (statScore) statScore.textContent = state.lastQuizScore !== null ? `${state.lastQuizScore}%` : '--%';
+
+      const statStreak = document.getElementById('stat-streak');
+      if (statStreak) statStreak.textContent = `${state.streak || 1} ngày`;
+
+      const grid = document.getElementById('dashboard-chapters-grid');
+      if (!grid) return;
+      grid.innerHTML = CHAPTERS.map(ch => {
+        const chTotal = ch.words.length;
+        const chMastered = ch.words.filter(w => state.progress[w.id] === 'easy').length;
+        const chPct = chTotal > 0 ? Math.round((chMastered / chTotal) * 100) : 0;
+        return `
+          <div onclick="selectChapter(${ch.id}); switchTab('chapters')" class="cursor-pointer rounded-2xl p-4 border border-red-100 bg-brand-50/40 hover:bg-brand-50 hover:border-brand-300 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+                <i class="fa-solid ${ch.icon}"></i>
+              </span>
+              <span class="text-xs font-bold text-brand-700">${chMastered}/${chTotal} từ</span>
+            </div>
+            <div class="font-bold text-brand-900 text-sm">${escapeHtml(ch.title)}</div>
+            <div class="mt-2 h-1.5 bg-red-100 rounded-full overflow-hidden">
+              <div class="h-full bg-brand-600 rounded-full" style="width:${chPct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. CHAPTERS RENDER
+    // =========================================================================
+    function renderChapterCards() {
+      const grid = document.getElementById('chapters-selector-grid');
+      if (!grid) return;
+      grid.innerHTML = CHAPTERS.map(ch => {
+        const isActive = ch.id === activeChapterId;
+        return `
+          <button onclick="selectChapter(${ch.id})" class="text-left p-4 rounded-2xl border-2 transition ${isActive ? 'bg-brand-600 text-white border-brand-700 shadow-md' : 'bg-white text-brand-900 border-red-100 hover:border-brand-300'}">
+            <div class="flex items-center justify-between mb-2">
+              <i class="fa-solid ${ch.icon} ${isActive ? 'text-amber-300' : 'text-brand-600'} text-lg"></i>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-800'}">${ch.words.length} từ</span>
+            </div>
+            <div class="font-bold text-sm leading-snug">${escapeHtml(ch.shortTitle)}</div>
+          </button>`;
+      }).join('');
+    }
+
+    function renderChapterWords() {
+      const ch = getActiveChapter();
+      if (!ch) return;
+
+      const titleEl = document.getElementById('chapter-active-title');
+      if (titleEl) titleEl.textContent = ch.title || '';
+
+      const descEl = document.getElementById('chapter-active-desc');
+      if (descEl) descEl.textContent = ch.desc || '';
+
+      const countEl = document.getElementById('chapter-word-count');
+      if (countEl) countEl.textContent = `${(ch.words || []).length} từ`;
+
+      const listEl = document.getElementById('chapter-words-list');
+      if (!listEl) return;
+
+      const searchInput = document.getElementById('chapter-search');
+      const query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+      const filtered = (ch.words || []).filter(w =>
+        !query ||
+        (w.word || '').toLowerCase().includes(query) ||
+        (w.meaning || '').toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-8 text-center text-sm text-gray-500">Chưa có từ vựng nào phù hợp. Bạn có thể bấm <strong>Thêm từ mới</strong> để bổ sung!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(w => `
+        <div class="p-4 sm:p-5 hover:bg-brand-50/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-lg font-extrabold text-brand-900">${escapeHtml(w.word)}</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-brand-100 text-brand-800">${escapeHtml(w.pos)}</span>
+              <span class="text-xs font-mono text-gray-500">${escapeHtml(w.ipa)}</span>
+              ${w.isCustom ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">Mới</span>' : ''}
+              ${state.progress[w.id] === 'easy' ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800"><i class="fa-solid fa-check"></i> Đã thuộc</span>' : ''}
+              <button onclick="speakText('${(w.word || '').replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-full bg-brand-100 hover:bg-brand-600 hover:text-white text-brand-700 inline-flex items-center justify-center transition" title="Nghe phát âm">
+                <i class="fa-solid fa-volume-high text-xs"></i>
+              </button>
+            </div>
+            <p class="text-sm font-bold text-gray-800">${escapeHtml(w.meaning)}</p>
+            ${w.exampleEn ? `<p class="text-xs text-gray-600 italic">"${escapeHtml(w.exampleEn)}"${w.exampleVi ? ' — ' + escapeHtml(w.exampleVi) : ''}</p>` : ''}
+          </div>
+          ${w.isCustom ? `
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <button onclick="editCustomWord('${w.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-400 text-brand-900 text-xs font-bold transition">
+                <i class="fa-solid fa-pen"></i> Sửa
+              </button>
+              <button onclick="deleteCustomWord('${w.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-red-200 hover:bg-brand-600 hover:text-white text-brand-700 text-xs font-bold transition">
+                <i class="fa-solid fa-trash"></i> Xóa
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. FLASHCARD 3D
+    // =========================================================================
+    function renderFlashcard() {
+      const ch = getActiveChapter();
+      const words = (ch && ch.words) || [];
+      const counterEl = document.getElementById('fc-counter');
+      const barEl = document.getElementById('fc-progress-bar');
+      const inner = document.getElementById('flashcard-inner');
+
+      if (words.length === 0) {
+        if (counterEl) counterEl.textContent = '0 / 0';
+        if (barEl) barEl.style.width = '0%';
+        document.getElementById('fc-word').textContent = 'Trống';
+        document.getElementById('fc-ipa').textContent = '';
+        document.getElementById('fc-meaning').textContent = 'Chương này chưa có từ nào';
+        document.getElementById('fc-example-en').textContent = 'Hãy sang tab "Thêm từ mới" để thêm từ vào chương này.';
+        document.getElementById('fc-example-vi').textContent = '';
+        document.getElementById('fc-pos').textContent = '—';
+        document.getElementById('fc-context-hint').textContent = '';
+        document.getElementById('fc-synonyms').textContent = '—';
+        document.getElementById('fc-antonyms').textContent = '—';
+        document.getElementById('fc-illustration').innerHTML = getIllustrationSvg('fa-folder-open');
+        return;
+      }
+
+      if (currentCardIndex >= words.length) currentCardIndex = 0;
+      if (currentCardIndex < 0) currentCardIndex = words.length - 1;
+      const w = words[currentCardIndex];
+
+      isFlipped = false;
+      if (inner) inner.classList.remove('is-flipped');
+
+      if (counterEl) counterEl.textContent = `Thẻ ${currentCardIndex + 1} / ${words.length}`;
+      if (barEl) barEl.style.width = `${Math.round(((currentCardIndex + 1) / words.length) * 100)}%`;
+
+      const status = state.progress[w.id] || 'new';
+      const badgeEl = document.getElementById('fc-status-badge');
+      if (badgeEl) {
+        if (status === 'easy') {
+          badgeEl.textContent = 'Đã thuộc';
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (status === 'medium') {
+          badgeEl.textContent = 'Hơi nhớ';
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        } else if (status === 'hard') {
+          badgeEl.textContent = 'Cần ôn lại';
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full bg-red-200 text-brand-900';
+        } else {
+          badgeEl.textContent = 'Chưa học';
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full bg-red-100 text-brand-700';
+        }
+      }
+
+      document.getElementById('fc-pos').textContent = w.pos || 'noun';
+      document.getElementById('fc-word').textContent = w.word || '';
+      document.getElementById('fc-ipa').textContent = w.ipa || '';
+      document.getElementById('fc-context-hint').textContent = w.contextDesc || 'Chạm để xem nghĩa và ví dụ';
+      document.getElementById('fc-illustration').innerHTML = w.svg || getCustomWordSvg();
+      document.getElementById('fc-meaning').textContent = w.meaning || '';
+      document.getElementById('fc-example-en').textContent = w.exampleEn ? `"${w.exampleEn}"` : 'Chưa có câu ví dụ.';
+      document.getElementById('fc-example-vi').textContent = w.exampleVi || '';
+      document.getElementById('fc-synonyms').textContent = w.synonyms || '—';
+      document.getElementById('fc-antonyms').textContent = w.antonyms || '—';
+    }
+
+    function flipFlashcard() {
+      const inner = document.getElementById('flashcard-inner');
+      if (!inner) return;
+      isFlipped = !isFlipped;
+      inner.classList.toggle('is-flipped', isFlipped);
+    }
+
+    function speakCurrentCard() {
+      const ch = getActiveChapter();
+      const w = ch && ch.words && ch.words[currentCardIndex];
+      if (w) speakText(w.word);
+    }
+
+    function prevCard() { currentCardIndex--; renderFlashcard(); }
+    function nextCard() { currentCardIndex++; renderFlashcard(); }
+
+    function rateCard(level) {
+      const ch = getActiveChapter();
+      const w = ch && ch.words && ch.words[currentCardIndex];
+      if (!w) return;
+      state.progress[w.id] = level;
+      saveState();
+      const labels = { hard: 'Đã đánh dấu cần ôn lại!', medium: 'Đã ghi nhận: hơi nhớ!', easy: 'Tuyệt vời! Đã đánh dấu thuộc!' };
+      showToast(labels[level], level === 'easy' ? 'success' : 'info');
+      renderDashboard();
+      nextCard();
+    }
+
+    // =========================================================================
+    // 7. FILL-IN-THE-BLANK QUIZ
+    // =========================================================================
+    function buildBlankSentence(w) {
+      const word = (w.word || '').trim();
+      const sentence = (w.exampleEn || '').trim();
+      if (sentence && word) {
+        const regex = new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+        if (regex.test(sentence)) {
+          return sentence.replace(regex, '______');
+        }
+      }
+      return `Meaning: "${w.meaning}" → Fill in the English word: ______`;
+    }
+
+    function renderQuiz() {
+      const ch = getActiveChapter();
+      const container = document.getElementById('quiz-questions-container');
+      const banner = document.getElementById('quiz-result-banner');
+      const btnSubmit = document.getElementById('btn-submit-quiz');
+      const btnRetry = document.getElementById('btn-retry-quiz');
+      const btnNext = document.getElementById('btn-next-chapter-quiz');
+
+      if (!container) return;
+      quizSubmitted = false;
+      if (banner) banner.classList.add('hidden');
+      if (btnSubmit) btnSubmit.classList.remove('hidden');
+      if (btnRetry) btnRetry.classList.add('hidden');
+      if (btnNext) btnNext.classList.add('hidden');
+
+      const words = (ch && ch.words) || [];
+      if (words.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm text-gray-500 border border-red-100">Chương này chưa có từ vựng nào để tạo bài tập điền từ. Hãy thêm từ mới trước nhé!</div>`;
+        if (btnSubmit) btnSubmit.classList.add('hidden');
+        return;
+      }
+
+      container.innerHTML = words.map((w, idx) => {
+        const blank = buildBlankSentence(w);
+        return `
+          <div id="quiz-card-${idx}" class="bg-white rounded-2xl p-5 shadow-sm border-2 border-red-100 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="font-bold text-brand-900 text-sm sm:text-base">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs mr-2">${idx + 1}</span>
+                ${escapeHtml(blank)}
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 shrink-0">${escapeHtml(w.pos)}</span>
+            </div>
+            <p class="text-xs text-gray-600">
+              <i class="fa-solid fa-circle-info text-brand-500 mr-1"></i> Gợi ý nghĩa: <strong>${escapeHtml(w.meaning)}</strong>
+            </p>
+            <input type="text" id="quiz-input-${idx}" placeholder="Nhập từ tiếng Anh..." class="w-full sm:w-80 rounded-xl border-2 border-red-200 px-4 py-2.5 text-sm font-semibold text-brand-900 outline-none focus:border-brand-600 transition" />
+            <div id="quiz-feedback-${idx}" class="hidden text-xs sm:text-sm rounded-xl p-3"></div>
+          </div>`;
+      }).join('');
+    }
+
+    function submitQuiz() {
+      const ch = getActiveChapter();
+      const words = (ch && ch.words) || [];
+      if (words.length === 0) return;
+
+      let correctCount = 0;
+      words.forEach((w, idx) => {
+        const inputEl = document.getElementById(`quiz-input-${idx}`);
+        const cardEl = document.getElementById(`quiz-card-${idx}`);
+        const fbEl = document.getElementById(`quiz-feedback-${idx}`);
+        if (!inputEl || !cardEl || !fbEl) return;
+
+        const userAns = inputEl.value.trim().toLowerCase();
+        const correctAns = (w.word || '').trim().toLowerCase();
+        const isCorrect = userAns === correctAns;
+        inputEl.disabled = true;
+
+        fbEl.classList.remove('hidden');
+        if (isCorrect) {
+          correctCount++;
+          cardEl.className = 'bg-emerald-50/50 rounded-2xl p-5 shadow-sm border-2 border-emerald-400 space-y-3';
+          fbEl.className = 'text-xs sm:text-sm rounded-xl p-3 bg-emerald-100 text-emerald-900';
+          fbEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Chính xác!</strong> "${escapeHtml(w.word)}" (${escapeHtml(w.ipa)}) — ${escapeHtml(w.meaning)}.${w.exampleVi ? `<br><span class="text-xs italic">Dịch: ${escapeHtml(w.exampleVi)}</span>` : ''}`;
+          state.progress[w.id] = 'easy';
+        } else {
+          cardEl.className = 'bg-red-50/70 rounded-2xl p-5 shadow-sm border-2 border-brand-500 space-y-3';
+          fbEl.className = 'text-xs sm:text-sm rounded-xl p-3 bg-red-100 text-brand-900';
+          fbEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Chưa đúng.</strong> Bạn nhập: <em>"${escapeHtml(inputEl.value.trim() || '(bỏ trống)')}"</em>.<br>Đáp án đúng: <strong>${escapeHtml(w.word)}</strong> (${escapeHtml(w.ipa)}) — ${escapeHtml(w.meaning)}.${w.exampleEn ? `<br><span class="text-xs italic">Câu đầy đủ: "${escapeHtml(w.exampleEn)}"</span>` : ''}`;
+        }
+      });
+
+      const pct = Math.round((correctCount / words.length) * 100);
+      state.lastQuizScore = pct;
+      saveState();
+      renderDashboard();
+
+      const banner = document.getElementById('quiz-result-banner');
+      if (banner) {
+        banner.classList.remove('hidden');
+        const good = pct >= 70;
+        banner.className = `rounded-2xl p-6 shadow-md border-2 ${good ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-amber-50 border-amber-400 text-amber-900'}`;
+        banner.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-extrabold">${good ? 'Làm rất tốt!' : 'Cần ôn thêm một chút!'} — Kết quả: ${correctCount}/${words.length} câu đúng (${pct}%)</h3>
+              <p class="text-sm mt-1">Xem phần sửa bài chi tiết màu xanh/đỏ ngay bên dưới từng câu.</p>
+            </div>
+            <div class="text-4xl font-extrabold">${pct}%</div>
+          </div>`;
+      }
+
+      document.getElementById('btn-submit-quiz')?.classList.add('hidden');
+      document.getElementById('btn-retry-quiz')?.classList.remove('hidden');
+      document.getElementById('btn-next-chapter-quiz')?.classList.remove('hidden');
+      showToast(`Đã chấm xong: ${correctCount}/${words.length} câu đúng (${pct}%)!`, pct >= 70 ? 'success' : 'warning');
+    }
+
+    function resetQuiz() { renderQuiz(); }
+
+    function goToNextChapterQuiz() {
+      const nextId = activeChapterId >= CHAPTERS.length ? 1 : activeChapterId + 1;
+      selectChapter(nextId);
+    }
+
+    // =========================================================================
+    // 8. CUSTOM VOCABULARY CRUD + AI AUTO-FILL + EXPORT/IMPORT
+    // =========================================================================
+    function handleSaveCustomWord(event) {
+      event.preventDefault();
+      const editId = document.getElementById('cw-edit-id').value.trim();
+      const word = document.getElementById('cw-word').value.trim();
+      const pos = document.getElementById('cw-pos').value;
+      const meaning = document.getElementById('cw-meaning').value.trim();
+      const ipa = document.getElementById('cw-ipa').value.trim();
+      const chapterId = Number(document.getElementById('cw-chapter').value) || 5;
+      const exampleEn = document.getElementById('cw-example-en').value.trim();
+      const exampleVi = document.getElementById('cw-example-vi').value.trim();
+      const synonyms = document.getElementById('cw-synonyms').value.trim();
+      const antonyms = document.getElementById('cw-antonyms').value.trim();
+      const contextDesc = document.getElementById('cw-context').value.trim();
+
+      if (!word || !meaning) {
+        showToast('Vui lòng nhập đầy đủ Từ tiếng Anh và Nghĩa tiếng Việt!', 'warning');
+        return;
+      }
+
+      if (!Array.isArray(state.customWords)) state.customWords = [];
+
+      if (editId) {
+        const idx = state.customWords.findIndex(w => w.id === editId);
+        if (idx !== -1) {
+          state.customWords[idx] = {
+            ...state.customWords[idx],
+            word, pos, meaning, ipa, chapterId, exampleEn, exampleVi, synonyms, antonyms, contextDesc
+          };
+          showToast(`Đã cập nhật từ "${word}"!`, 'success');
+        }
+      } else {
+        const newWord = {
+          id: 'custom_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          word, pos, meaning, ipa, chapterId, exampleEn, exampleVi, synonyms, antonyms, contextDesc,
+          svg: getCustomWordSvg(),
+          isCustom: true
+        };
+        state.customWords.push(newWord);
+        showToast(`Đã thêm từ "${word}" vào kho từ vựng!`, 'success');
+      }
+
+      saveState();
+      cancelEditWord();
+      rebuildChaptersData();
+      populateChapterSelects();
+      renderCustomWordsList();
+      renderDashboard();
+      renderChapterCards();
+      renderChapterWords();
+      renderFlashcard();
+      renderQuiz();
+    }
+
+    function editCustomWord(id) {
+      const w = (state.customWords || []).find(item => item.id === id);
+      if (!w) return;
+      switchTab('addword');
+      document.getElementById('cw-edit-id').value = w.id;
+      document.getElementById('cw-word').value = w.word || '';
+      document.getElementById('cw-pos').value = w.pos || 'noun';
+      document.getElementById('cw-meaning').value = w.meaning || '';
+      document.getElementById('cw-ipa').value = w.ipa || '';
+      document.getElementById('cw-chapter').value = w.chapterId || 5;
+      document.getElementById('cw-example-en').value = w.exampleEn || '';
+      document.getElementById('cw-example-vi').value = w.exampleVi || '';
+      document.getElementById('cw-synonyms').value = w.synonyms || '';
+      document.getElementById('cw-antonyms').value = w.antonyms || '';
+      document.getElementById('cw-context').value = w.contextDesc || '';
+
+      document.getElementById('addword-form-title').innerHTML = `<i class="fa-solid fa-pen text-brand-600"></i> Chỉnh sửa từ "${escapeHtml(w.word)}"`;
+      document.getElementById('btn-save-word').innerHTML = `<i class="fa-solid fa-check"></i> Lưu thay đổi`;
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEditWord() {
+      const form = document.getElementById('addword-form');
+      if (form) form.reset();
+      const idEl = document.getElementById('cw-edit-id');
+      if (idEl) idEl.value = '';
+      const titleEl = document.getElementById('addword-form-title');
+      if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-plus-circle text-brand-600"></i> Tạo từ vựng mới`;
+      const btnSave = document.getElementById('btn-save-word');
+      if (btnSave) btnSave.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Lưu từ vựng mới`;
+      const btnCancel = document.getElementById('btn-cancel-edit');
+      if (btnCancel) btnCancel.classList.add('hidden');
+    }
+
+    function deleteCustomWord(id) {
+      state.customWords = (state.customWords || []).filter(w => w.id !== id);
+      delete state.progress[id];
+      saveState();
+      rebuildChaptersData();
+      populateChapterSelects();
+      renderCustomWordsList();
+      renderDashboard();
+      renderChapterCards();
+      renderChapterWords();
+      renderFlashcard();
+      renderQuiz();
+      showToast('Đã xóa từ vựng tự thêm.', 'info');
+    }
+
+    function renderCustomWordsList() {
+      const listEl = document.getElementById('custom-words-list');
+      const countEl = document.getElementById('custom-words-count');
+      const searchEl = document.getElementById('custom-word-search');
+      if (!listEl) return;
+
+      const all = state.customWords || [];
+      if (countEl) countEl.textContent = all.length;
+
+      const q = (searchEl && searchEl.value ? searchEl.value : '').trim().toLowerCase();
+      const filtered = all.filter(w =>
+        !q || (w.word || '').toLowerCase().includes(q) || (w.meaning || '').toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-8 text-center text-sm text-gray-500">Chưa có từ tự thêm nào. Hãy điền form phía trên hoặc bấm <strong>Nhờ AI điền giúp</strong> để bắt đầu!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(w => `
+        <div class="p-4 sm:p-5 hover:bg-brand-50/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-brand-900">${escapeHtml(w.word)}</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-brand-100 text-brand-800">${escapeHtml(w.pos)}</span>
+              <span class="text-xs font-mono text-gray-500">${escapeHtml(w.ipa)}</span>
+              <button onclick="speakText('${(w.word || '').replace(/'/g, "\\'")}')" class="w-6 h-6 rounded-full bg-brand-100 hover:bg-brand-600 hover:text-white text-brand-700 inline-flex items-center justify-center transition">
+                <i class="fa-solid fa-volume-high text-[10px]"></i>
+              </button>
+            </div>
+            <p class="text-sm font-semibold text-gray-800">${escapeHtml(w.meaning)}</p>
+            ${w.exampleEn ? `<p class="text-xs text-gray-600 italic">"${escapeHtml(w.exampleEn)}"</p>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="editCustomWord('${w.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-400 text-brand-900 text-xs font-bold transition">
+              <i class="fa-solid fa-pen"></i> Sửa
+            </button>
+            <button onclick="deleteCustomWord('${w.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-red-200 hover:bg-brand-600 hover:text-white text-brand-700 text-xs font-bold transition">
+              <i class="fa-solid fa-trash"></i> Xóa
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function exportCustomWords() {
+      const data = state.customWords || [];
+      if (data.length === 0) {
+        showToast('Chưa có từ tự thêm nào để xuất.', 'warning');
+        return;
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'redvocab_custom_words.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Đã xuất ${data.length} từ ra file JSON.`, 'success');
+    }
+
+    function importCustomWords(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported)) throw new Error('Invalid JSON');
+          if (!Array.isArray(state.customWords)) state.customWords = [];
+          const existingIds = new Set(state.customWords.map(w => w.id));
+          let added = 0;
+          imported.forEach(item => {
+            if (item && item.word && item.meaning) {
+              const id = item.id && !existingIds.has(item.id)
+                ? item.id
+                : ('custom_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+              state.customWords.push({ ...item, id, svg: item.svg || getCustomWordSvg(), isCustom: true });
+              existingIds.add(id);
+              added++;
+            }
+          });
+          saveState();
+          rebuildChaptersData();
+          populateChapterSelects();
+          renderCustomWordsList();
+          renderDashboard();
+          renderChapterCards();
+          renderChapterWords();
+          renderFlashcard();
+          renderQuiz();
+          showToast(`Đã nhập thành công ${added} từ vựng!`, 'success');
+        } catch (err) {
+          showToast('File JSON không hợp lệ.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 9. GEMINI AI TUTOR & AUTO-FILL (WITH EXPONENTIAL BACKOFF)
+    // =========================================================================
+    async function callGeminiWithBackoff(payload, retries = 3) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      let delay = 1000;
+      for (let i = 0; i < retries; i++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          if (i === retries - 1) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    async function aiAutoFillWord() {
+      const wordInput = document.getElementById('cw-word');
+      const word = (wordInput?.value || '').trim();
+      if (!word) {
+        showToast('Hãy gõ một từ tiếng Anh trước khi bấm "Nhờ AI điền giúp"!', 'warning');
+        wordInput?.focus();
+        return;
+      }
+
+      const btn = document.getElementById('btn-ai-autofill');
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang nhờ AI điền...`;
+
+      const payload = {
+        contents: [{
+          parts: [{ text: `Cung cấp thông tin từ vựng tiếng Anh cho từ "${word}" (dùng cho sinh viên Marketing/Học thuật Việt Nam). Trả về đúng JSON.` }]
+        }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              pos: { type: "STRING" },
+              ipa: { type: "STRING" },
+              meaning: { type: "STRING" },
+              exampleEn: { type: "STRING" },
+              exampleVi: { type: "STRING" },
+              synonyms: { type: "STRING" },
+              antonyms: { type: "STRING" },
+              contextDesc: { type: "STRING" }
+            },
+            required: ["pos", "ipa", "meaning", "exampleEn", "exampleVi"]
+          }
+        }
+      };
+
+      try {
+        const result = await callGeminiWithBackoff(payload);
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const data = JSON.parse(text);
+
+        if (data.meaning) document.getElementById('cw-meaning').value = data.meaning;
+        if (data.ipa) document.getElementById('cw-ipa').value = data.ipa;
+        if (data.exampleEn) document.getElementById('cw-example-en').value = data.exampleEn;
+        if (data.exampleVi) document.getElementById('cw-example-vi').value = data.exampleVi;
+        if (data.synonyms) document.getElementById('cw-synonyms').value = data.synonyms;
+        if (data.antonyms) document.getElementById('cw-antonyms').value = data.antonyms;
+        if (data.contextDesc) document.getElementById('cw-context').value = data.contextDesc;
+
+        const validPos = ['noun', 'verb', 'adj', 'adv', 'phrase'];
+        const normalizedPos = (data.pos || '').toLowerCase();
+        if (validPos.includes(normalizedPos)) {
+          document.getElementById('cw-pos').value = normalizedPos;
+        }
+        showToast(`AI đã tự điền xong thông tin cho từ "${word}"!`, 'success');
+      } catch (err) {
+        showToast('Không thể kết nối AI lúc này, bạn hãy tự nhập nhé.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+      }
+    }
+
+    function appendChatMessage(role, htmlText) {
+      const box = document.getElementById('ai-chat-messages');
+      if (!box) return;
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex items-start justify-end gap-3';
+        div.innerHTML = `<div class="bg-brand-600 text-white rounded-2xl rounded-tr-none px-4 py-3 text-sm shadow-sm max-w-[85%]">${escapeHtml(htmlText)}</div>`;
+      } else {
+        div.className = 'flex items-start gap-3';
+        div.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-robot text-sm"></i>
+          </div>
+          <div class="bg-white border border-red-100 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-gray-800 shadow-sm max-w-[85%] whitespace-pre-line">${htmlText}</div>`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickPrompt(text) {
+      const input = document.getElementById('ai-input');
+      if (input) input.value = text;
+      handleAiSubmit(new Event('submit'));
+    }
+
+    async function handleAiSubmit(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      const input = document.getElementById('ai-input');
+      const btn = document.getElementById('ai-send-btn');
+      const prompt = (input?.value || '').trim();
+      if (!prompt) return;
+
+      input.value = '';
+      appendChatMessage('user', prompt);
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      }
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        systemInstruction: {
+          parts: [{ text: "Bạn là gia sư tiếng Anh thân thiện của ứng dụng LTN EDUCATION. Giải thích ngắn gọn, dễ hiểu bằng tiếng Việt kèm ví dụ tiếng Anh thực tế cho sinh viên." }]
+        }
+      };
+
+      try {
+        const result = await callGeminiWithBackoff(payload);
+        const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, mình chưa thể trả lời lúc này.';
+        appendChatMessage('ai', escapeHtml(reply));
+      } catch (err) {
+        appendChatMessage('ai', 'Không thể kết nối tới Trợ lý AI lúc này. Bạn hãy thử lại sau nhé!');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Gửi`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 10. INIT APP
+    // =========================================================================
+    window.onload = function () {
+      try {
+        rebuildChaptersData();
+        populateChapterSelects();
+        renderDashboard();
+        renderChapterCards();
+        renderChapterWords();
+        renderFlashcard();
+        renderQuiz();
+        renderCustomWordsList();
+      } catch (err) {
+        console.error('Lỗi khởi tạo ứng dụng RedVocab:', err);
+      }
+    };
+  </script>
+</body>
+</html>
